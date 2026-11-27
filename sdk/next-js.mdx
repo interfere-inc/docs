@@ -33,18 +33,17 @@ bun add @interfere/next
 </CodeGroup>
 
   </Step>
-  <Step title="Set your keys">
+  <Step title="Set your API key">
 
-Copy the public key from your [app](/product/apps), and create a workspace API key in [Developer settings](https://interfere.com/~/*/settings/developer) with the **Source maps** and **Send telemetry** permissions. Set both in your deployment's environment variables, for the build and for the server runtime.
+Create a workspace API key in [Developer settings](https://interfere.com/~/*/settings/developer) with the **Source maps** and **Send telemetry** permissions. Set it in your deployment's environment variables, for the build and for the server runtime.
 
 ```env
-INTERFERE_PUBLIC_KEY=YOUR_APP_PUBLIC_KEY
 INTERFERE_API_KEY=YOUR_WORKSPACE_API_KEY
 ```
 
-The build uses `INTERFERE_API_KEY` to register releases and upload source maps. The Node.js and Edge server runtimes use it to send server errors, traces, and logs, which needs **Send telemetry**. Without it at runtime, the server sends with the public key.
+The build uses `INTERFERE_API_KEY` to register the release, upload source maps, and bake a release token into the browser and server bundles. The browser sends with that token, so a build without the API key sends no browser events. The Node.js and Edge server runtimes send server errors, traces, and logs with `INTERFERE_API_KEY` when it is set where the server runs, which needs **Send telemetry**, and otherwise with the baked release token.
 
-Keep the API key out of browser code. These variables do not need a `NEXT_PUBLIC_` prefix.
+Keep the API key out of browser code. It does not need a `NEXT_PUBLIC_` prefix. `@interfere/next` 13.2 and later no longer read `INTERFERE_PUBLIC_KEY`; remove it from your environment.
 
   </Step>
   <Step title="Connect your build">

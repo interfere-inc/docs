@@ -47,17 +47,15 @@ export default defineConfig({
 ```
 
   </Step>
-  <Step title="Set browser and server keys">
+  <Step title="Set your API key">
 
-Copy the public key from your [app](/product/apps), and create a workspace API key in [Developer settings](https://interfere.com/~/*/settings/developer) with the **Source maps** and **Send telemetry** permissions. Set them in the build environment:
+Create a workspace API key in [Developer settings](https://interfere.com/~/*/settings/developer) with the **Source maps** and **Send telemetry** permissions, and set it in the build environment:
 
 ```env
-VITE_INTERFERE_PUBLIC_KEY=YOUR_APP_PUBLIC_KEY
-INTERFERE_PUBLIC_KEY=YOUR_APP_PUBLIC_KEY
 INTERFERE_API_KEY=YOUR_WORKSPACE_API_KEY
 ```
 
-Provide `INTERFERE_PUBLIC_KEY` and `INTERFERE_API_KEY` to the server runtime too. The build uses the API key to register releases and upload source maps; the server uses it to send server errors, traces, and logs, which needs **Send telemetry**. Without it at runtime, the server sends with the public key. Never give the API key a `VITE_` prefix.
+Provide `INTERFERE_API_KEY` to the server runtime too. The build uses it to register the release, upload source maps, and bake a release token into the browser and server bundles; the browser sends with that token. The server sends server errors, traces, and logs with `INTERFERE_API_KEY` when it is set at runtime, which needs **Send telemetry**, and otherwise with the baked release token. Never give the API key a `VITE_` prefix. `@interfere/vite` 13.2 and later no longer read `INTERFERE_PUBLIC_KEY` or `VITE_INTERFERE_PUBLIC_KEY`; remove them from your environment.
 
 The server integration requires a Node.js runtime. The Cloudflare Workers deployment integration does not provide Node.js server instrumentation.
 
