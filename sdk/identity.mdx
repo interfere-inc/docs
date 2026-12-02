@@ -87,7 +87,48 @@ Use a stable internal user ID for `identifier`. An email can change, so it shoul
 | `email`      | Email address                           |
 | `avatar`     | Avatar URL                              |
 | `traits`     | Additional user properties              |
+| `signature`  | Optional server-computed signature      |
 
-Set `source.type` to `clerk`, `auth0`, or `custom`. Set `source.name` to the provider's display name.
+Set `source.type` to `clerk`, `auth0`, `workos`, or `custom`. Set `source.name` to the provider's display name.
 
 Wait until your authentication system has loaded before rendering `SyncIdentity`. Pass `null` after sign-out to clear identity and start a new anonymous session. Identity calls are deduplicated per session. Read the current session ID with `useSession` from your framework's provider package.
+
+## Verify identities
+
+Browser code can claim any `identifier`. To mark a user as verified, compute a `signature` on your server and pass it to `identity.set()` with the identifier it signs. The signature is the hex HMAC-SHA256 of `identifier`, keyed with your workspace identify secret.
+
+An identify without a signature still works and leaves the user unverified. Interfere rejects an identify whose signature does not match its identifier with `IDENTITY_SIGNATURE_INVALID` (403), so sign only the identifier of the user who is signed in.
+
+### Get the identify secret
+
+When the [Vercel integration](/integrations/vercel) writes your project's Interfere environment variables, it also sets `INTERFERE_IDENTITY_SECRET` for production and preview, and updates it when the secret rotates. Elsewhere, create or rotate the secret with `POST /v3/workspaces/{workspaceSlug}/identity-secret/roll`, which needs a workspace API key with write access to **Sign-in methods**. The response shows the secret once. Store it as `INTERFERE_IDENTITY_SECRET` in your server environment, never under a `NEXT_PUBLIC_` or `VITE_` name. After a rotation, the previous secret keeps verifying for the `retireAfterSeconds` you pass.
+
+### Sign on the server
+
+Compute the signature where the user's session is already trusted, such as a server component, loader, or server action, and pass it to `SyncIdentity`:
+
+```ts identity-signature.ts
+import { createHmac } from "node:crypto";
+
+export function identitySignature(identifier: string) {
+  const secret = process.env.INTERFERE_IDENTITY_SECRET;
+
+  return secret
+    ? createHmac("sha256", secret).update(identifier).digest("hex")
+    : undefined;
+}
+```
+
+Then add it to the `identity.set()` call:
+
+```tsx
+identity.set({
+  identifier: user.id,
+  name: user.name,
+  email: user.email,
+  source: { type: "custom", name: "Acme" },
+  signature,
+});
+```
+
+Without `INTERFERE_IDENTITY_SECRET`, the helper returns `undefined` and identify stays unsigned. Signatures require `@interfere/next` or `@interfere/vite` 13.2 or later.
