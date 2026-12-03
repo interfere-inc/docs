@@ -65,6 +65,16 @@ flowchart TB
 
 Automatic enrollment options remain unavailable until verification succeeds. Removing a domain stops its automatic invitations and access suggestions.
 
+## Verify ownership
+
+Verifying an email proves you can receive mail at the domain. Verifying ownership proves you control its DNS. Until ownership is verified, the domain does not stop people at it from creating their own workspaces.
+
+After the email step, the domain row shows **Verify ownership**. Select it, add the TXT record shown in the dialog at your DNS provider, then select **Check DNS record**. If the row shows **Contact support** instead, contact [support@interfere.com](mailto:support@interfere.com) to verify ownership.
+
+## Workspace creation <EnterpriseBadge />
+
+The **Workspace creation** switch at the top of the **Domains** section controls whether people at domains with verified ownership can create new workspaces. Changing it requires permission to update workspace settings.
+
 ## Provider-managed domains
 
 For a domain labeled **Enterprise SSO**, manage enrollment through your identity provider rather than the domain menu. See [SSO](/product/security/sso) and [Directory sync](/product/security/scim) for the connection's setup.

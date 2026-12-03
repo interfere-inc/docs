@@ -5,22 +5,39 @@ sidebarTitle: "Team"
 icon: "/icons/ui/team.svg"
 ---
 
-Manage workspace membership in [Team settings](https://interfere.com/~/*/settings/team). Owners and administrators can invite teammates and manage access within their role's permissions.
+Manage workspace membership in [Team settings](https://interfere.com/~/*/settings/team). The page has three tabs: **Members**, **Requests**, and **Groups**. Owners and Admins can invite teammates and change roles.
 
 ## Invite a teammate
 
 Select **Invite**, enter the teammate's email, and choose their role. Review outstanding invitations in Team settings.
 
-To let colleagues join through your company email domain, configure [workspace domains](/product/settings#workspace-domains).
+To let colleagues join through your company email domain, configure [workspace domains](/product/workspace-domains).
+
+## Approve join requests
+
+When a verified domain uses **Automatic suggestions**, people at that domain can ask to join. Their requests appear in the **Requests** tab, where you can **Approve** or **Reject** each one.
 
 ## Choose a role
 
-| Role   | Access                                                               |
-| ------ | -------------------------------------------------------------------- |
-| Member | Product features, including investigating problems                   |
-| Admin  | Product features, workspace settings, member management, and billing |
-| Owner  | Administrator access, plus workspace ownership transfer and deletion |
+| Role      | Plan       | Access                                                                                                                      |
+| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Owner     | Starter    | Everything an Admin can do, plus transferring ownership and deleting the workspace                                          |
+| Admin     | Starter    | All product features, workspace settings, members, sign-in methods, domains, API keys, billing, and the audit log           |
+| Developer | Starter    | All product features, including findings, traces, source context, and replays. Can view settings but not change them        |
+| Product   | Team       | Triages problems and reviews affected companies, users, sessions, and replays. No findings or source context                |
+| Support   | Team       | Views problems, affected companies and users, and replays, and handles support conversations. No findings or source context |
+| Viewer    | Starter    | Views and comments on problems, without source context or customer data                                                     |
+| Billing   | Enterprise | Viewer access plus billing and subscription changes                                                                         |
+| Auditor   | Enterprise | Viewer access plus read-only workspace settings, the members list, and the audit log                                        |
 
-A member cannot manage workspace settings, membership, or billing. Administrators cannot change an owner's role. Role changes are limited by the acting member's own role.
+Roles above your workspace's plan appear in the invite and role menus with "Available on the _plan_ plan" and can't be assigned until you upgrade.
+
+## Change a role
+
+You can assign any role whose access is within your own. You can change the role of a member whose access is narrower than yours. Admins can't assign the Owner role or change another Admin's or an Owner's role. For members who get their role from a directory group, see [Map groups to roles](#map-groups-to-roles).
+
+## Map groups to roles
+
+The **Groups** tab lists groups synced from your identity provider through [Directory sync](/product/security/scim). It requires Enterprise. Choose a role for each group, or **No role**. A member in several groups gets the role of the group highest in the list, so drag groups or use the move buttons to set their order. You can't reorder groups mapped to a role above yours, and the tab shows **Role mapping is turned off** when the directory doesn't map roles.
 
 Review membership changes in the [Audit log](/product/audit-log). For sign-in requirements and directory provisioning, see [Security](/product/security).

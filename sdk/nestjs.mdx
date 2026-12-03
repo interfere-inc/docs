@@ -20,9 +20,9 @@ NestJS backends send telemetry to Interfere through OpenTelemetry. The OpenTelem
 
 <Steps>
   <Step title="Create a telemetry key">
-    Open [Services](https://interfere.com/~/*/services) and select **Set up OpenTelemetry**, then select **Manage Workspace keys**. Create a workspace API key with the **Send telemetry** permission, or use an existing key with that permission.
+    On the [Data](https://interfere.com/~/*/data) page, select **Create data source**, choose **Backend**, and select **Continue**. On **Set up OpenTelemetry**, select **Manage Workspace keys**. Create a workspace API key with the **Send telemetry** permission, or use an existing key with that permission.
 
-    Store the secret as `INTERFERE_TELEMETRY_KEY` in your server environment. App public keys cannot authenticate workspace telemetry, and the workspace key must stay out of browser code.
+    Store the secret as `INTERFERE_TELEMETRY_KEY` in your server environment. Keep the workspace key out of browser code.
 
   </Step>
   <Step title="Configure your server environment">
@@ -149,6 +149,6 @@ To trace an operation of your own, use `tracer.startActiveSpan()` and end the sp
 
 ## Verify capture
 
-Send a request to a staging deployment and trigger a caught server exception. After the exporter flushes, open [Services](https://interfere.com/~/*/services) and find the service by its `OTEL_SERVICE_NAME`. Stop the app and confirm that spans from the last requests still arrive.
+Send a request to a staging deployment and trigger a caught server exception. After the exporter flushes, open the [Data](https://interfere.com/~/*/data) page and find the service by its `OTEL_SERVICE_NAME`. Stop the app and confirm that spans from the last requests still arrive.
 
 If the service does not appear, check the exporter logs and the [response codes](/sdk/otel-ingestion#verify-ingestion) for authentication or payload errors.

@@ -3,9 +3,9 @@ title: "Next.js"
 description: "Capture browser and server errors in a Next.js App Router app."
 ---
 
-`@interfere/next` connects browser errors, session replay, and server requests to the same Interfere app. The build plugin uploads source maps so investigations can show your original code.
+`@interfere/next` connects browser errors, session replay, and server requests to the same Interfere service. The build plugin uploads source maps so investigations can show your original code.
 
-You need a Next.js 16 or later App Router app, React 19, and Node.js 20 or later. Create an [app](/product/apps) in Interfere before starting; its keys connect your Next.js project to your workspace.
+You need an App Router project on Next.js 15.3 or later, or Next.js 16, with React 19 and Node.js 24. A workspace API key connects your Next.js project to your workspace. To follow setup in Interfere, [create a data source](/product/data/create) and choose **Frontend**.
 
 ## Setup
 
@@ -115,7 +115,7 @@ import { capture } from "@interfere/next/instrument-client";
 capture(new Error("Interfere setup test"));
 ```
 
-Open your app's event chart to confirm that traffic arrives, then remove the test call.
+Open the data source's **Overview** on the [Data](/product/data) page to confirm that traffic arrives, then remove the test call.
 
 ## Next steps
 

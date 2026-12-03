@@ -67,8 +67,11 @@ export async function publishRelease(client, directory, source) {
 
 async function main() {
   const token = process.env.INTERFERE_API_KEY;
+  const serviceName = process.env.OTEL_SERVICE_NAME;
   const commitSha = process.env.INTERFERE_SOURCE_ID;
-  if (!token) throw new Error("Set INTERFERE_API_KEY to the surface build key");
+  if (!token) throw new Error("Set INTERFERE_API_KEY to a workspace secret with release:write");
+  if (!serviceName)
+    throw new Error("Set OTEL_SERVICE_NAME to the service name your server reports");
   if (!commitSha || !/^[0-9a-f]{40}$/i.test(commitSha)) {
     throw new Error("Set INTERFERE_SOURCE_ID to the full Git commit SHA");
   }
@@ -78,6 +81,7 @@ async function main() {
   const client = new InterfereClient({
     baseUrl: "https://api.interfere.com",
     apiKey: { token },
+    headers: { "x-interfere-service": serviceName },
     maxRetries: 0,
   });
   const result = await publishRelease(client, resolve(process.argv[2]), {

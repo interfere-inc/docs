@@ -19,16 +19,36 @@ Open a session from a [problem](/product/problems) or [user profile](/product/us
 
 ## Start from a problem
 
-Open the problem's sessions and select one to replay. Filter by visited URL when the issue involves a particular route, such as `/checkout`.
+Open the problem's **Sessions** tab and select one to replay. Filter by visited URL when the issue involves a particular route, such as `/checkout`.
 
-The session's other events stay available for context. Select an error to start playback up to seven seconds before it, where recording data exists. Use the event timeline to compare the user's actions with the error and its trace.
+A session opened from a problem starts playback five seconds before the occurrence, where recording data exists, so you see the actions that led to it.
+
+## Find the moment that matters
+
+The replay plays next to a list of the session's events, such as page views, clicks, rage clicks, network requests, and errors. The list follows playback, and selecting an event jumps to it. Search the list, or use **Filter** and **Problem ID** to show only the events you need.
+
+The timeline below the player covers the whole session and marks each event. Use the controls to go back or forward 10 seconds, change the speed, turn **Skip inactivity** on or off, and switch to fullscreen.
+
+When part of a session was not recorded, the event list says why, for example because the tab was in the background, the visitor was idle, or the visitor left the page. The session link keeps your place, so a teammate you send it to starts from the same moment.
 
 ## Start from a user
 
 Open a profile in **Users**, then select a recorded session. This is useful when a customer reports a failure but you do not yet know which problem caused it.
 
+## Choose whose sessions are recorded
+
+Each website data source has a **Session replays** setting under **Settings** on its [data source page](/product/data):
+
+| Option                    | Recording                                              |
+| ------------------------- | ------------------------------------------------------ |
+| Off                       | No replays                                             |
+| Known users only          | Only [identified users](/sdk/identity)                 |
+| Known and anonymous users | Identified users, plus anonymous visitors as set below |
+
+For anonymous visitors, choose **Always** to record every visit or **On error** to record a visit only once an error occurs. **On error** is the default.
+
 ## Missing recordings
 
-A session can have events without replay data. Replay must be enabled and the `replay` consent category must be allowed while the session is recorded. Enabling it later cannot recover an earlier recording.
+A session can have events without replay data. Replay must be enabled for the data source and the visitor must match the **Session replays** setting. The `replay` consent category must also be allowed while the session is recorded. Enabling replay later cannot recover an earlier recording.
 
-Configure [consent](/sdk/consent) and [replay masking](/sdk/replay-privacy) in your app. Blocked elements appear as placeholders, and masked content stays masked during playback.
+Configure [consent](/sdk/consent) and [replay masking](/sdk/replay-privacy) in your application. Blocked elements appear as placeholders, and masked content stays masked during playback.

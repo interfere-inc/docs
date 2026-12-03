@@ -7,20 +7,25 @@ The public API reference describes ingestion and release operations. Download th
 
 ## Release operations
 
-Use an app secret key with `release:write`. Send it as a bearer token or in the `x-api-key` header. The API calls an app a surface, so paths, fields, and scopes use that name.
+Use a workspace secret with `release:write`. Send it as a bearer token or in the `x-api-key` header, and name the service in `x-interfere-service`. Add `x-interfere-service-namespace` if the service uses a namespace.
 
 ```bash
 curl --fail-with-body https://api.interfere.com/v3/releases/config \
-  --header "Authorization: Bearer $INTERFERE_API_KEY"
+  --header "Authorization: Bearer $INTERFERE_API_KEY" \
+  --header "x-interfere-service: storefront"
 ```
 
-Set `INTERFERE_API_KEY` to the secret key from your app. Run secret-key requests from your server or build environment.
+Set `INTERFERE_API_KEY` to a workspace secret from [Settings → Developer](/integrations/api-keys), and use the same service name as your telemetry. Run workspace-secret requests from your server or build environment, never from browser code.
+
+Creating a release with a service name returns a release `token`. Build plugins bake that token into the browser bundle.
 
 ## Ingestion operations
 
-Use the app's public key for endpoints that accept public-key authentication. The SDK supplies it for normal application capture. Check the operation's authentication fields before making a direct request.
+Browser telemetry authenticates with the release token in the `x-interfere-release-token` header. The token names the workspace, service, and release. The SDK sends it for normal application capture.
 
-For native OTLP ingestion at `/drain/v1/traces`, `/drain/v1/logs`, and `/drain/v1/metrics`, use a workspace key with `org:telemetry:write`. Send it as `Authorization: Bearer <key>` or in `x-api-key`. See [OpenTelemetry ingestion](/sdk/otel-ingestion).
+For server telemetry and native OTLP ingestion at `/drain/v1/traces`, `/drain/v1/logs`, and `/drain/v1/metrics`, use a workspace key with `org:telemetry:write`. Send it as `Authorization: Bearer <key>` or in `x-api-key`. See [OpenTelemetry ingestion](/sdk/otel-ingestion).
+
+Some operations still list a public-key scheme, `x-interfere-public-key`, for older integrations. Interfere no longer issues public keys, and new setups use a release token or workspace secret instead.
 
 ## Workspace automation
 

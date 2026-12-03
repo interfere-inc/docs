@@ -7,7 +7,7 @@ A release identifies a version of your code. Source maps let Interfere map compi
 
 ## Next.js and Vite builds
 
-The framework build plugins register releases and upload source maps. Set `INTERFERE_API_KEY` to an app secret key with `release:write` in the build environment.
+The framework build plugins register releases and upload source maps. Set `INTERFERE_API_KEY` in the build environment to a workspace secret with `release:write`, shown as the **Source maps** permission in [Developer settings](https://interfere.com/~/*/settings/developer). The plugin also bakes a release token into the browser bundle, so the workspace secret never reaches the browser.
 
 For Next.js, wrap your config with `withInterfere()`. The plugin enables production browser source maps when an API key is present, runs its release pipeline after production compilation, and removes maps after upload.
 
@@ -79,16 +79,17 @@ Merge these compiler options into your app's TypeScript configuration:
 }
 ```
 
-The example requires Node.js 20 or later and a Git checkout in CI. It handles flat version 3 maps next to `.js`, `.mjs`, or `.cjs` files, such as `dist/main.js` and `dist/main.js.map`. Use the framework plugins for Next.js and Vite builds.
+The example requires Node.js 24 and a Git checkout in CI. It handles flat version 3 maps next to `.js`, `.mjs`, or `.cjs` files, such as `dist/main.js` and `dist/main.js.map`. Use the framework plugins for Next.js and Vite builds.
 
 ### Publish before deploying
 
-Save [publish-release.mjs](/examples/publish-release.mjs) as `scripts/publish-release.mjs` in your app. Set `INTERFERE_API_KEY` in your CI secret manager to an app secret key with `release:write`. Connect the app to its [GitHub repository](/integrations/github).
+Save [publish-release.mjs](/examples/publish-release.mjs) as `scripts/publish-release.mjs` in your repository. Set `INTERFERE_API_KEY` in your CI secret manager to a workspace secret with `release:write`. Connect Interfere to the [GitHub repository](/integrations/github).
 
-Run your existing build, then invoke the script with its output directory:
+Run your existing build, then invoke the script with its output directory. Set `OTEL_SERVICE_NAME` to the service name your server reports, so the release belongs to that service:
 
 ```bash
 export INTERFERE_SOURCE_ID="$(git rev-parse HEAD)"
+export OTEL_SERVICE_NAME="checkout-api"
 node scripts/publish-release.mjs dist
 ```
 

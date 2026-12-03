@@ -1,6 +1,6 @@
 ---
 title: "Vercel"
-description: "Link deployments and forward runtime traces and logs."
+description: "Link deployments, manage SDK environment variables, and forward runtime traces and logs."
 icon: "/icons/tech/vercel/currentcolor.svg"
 ---
 
@@ -23,24 +23,49 @@ icon: "/icons/tech/vercel/currentcolor.svg"
   />
 </Frame>
 
-Connect Vercel to associate deployments with Interfere releases. Interfere also manages trace and log drains that send server traces and logs.
+Connect Vercel to associate deployments with Interfere releases. Interfere also sets the SDK's environment variables in your Vercel projects and manages trace and log drains that send server traces and logs.
 
 ## Connect Vercel
 
-Open [Vercel settings](https://interfere.com/~/*/settings/connections/vercel) and complete Vercel's authorization flow. Choose the account and projects to include. A connection belongs to one Vercel account or team; add another connection for another account.
+Open [Vercel settings](https://interfere.com/~/*/settings/connections/vercel) and complete Vercel's authorization flow. Choose the account and projects to include. A connection belongs to one Vercel account or team.
+
+To link a Vercel project to a data source, open the data source on the [Data page](/product/data) and select the project in the **Destination** row of its sidebar.
 
 ## Verify a deployment
 
-Deploy a code change and open the app's releases. Check that the deployment points to the expected commit. Interfere follows build states including building, ready, errored, and canceled.
+Deploy a code change and open the data source's [releases](/product/data/releases). Check that the deployment points to the expected commit. Interfere follows build states including building, ready, errored, and canceled.
 
 Redeploying the same commit uses the same release identity. The commit identifies the code version.
+
+## Environment variables
+
+Interfere sets two sensitive environment variables for the Production and Preview environments of each Vercel project linked to a data source:
+
+| Variable                    | Value                                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `INTERFERE_API_KEY`         | A workspace key with `release:write` and `org:telemetry:write`, for the SDK build plugin and server telemetry. |
+| `INTERFERE_IDENTITY_SECRET` | The secret your server uses to sign user identities. See [Identity](/sdk/identity).                            |
+
+Interfere creates one managed key for each Vercel connection. It appears in [Settings → Developer](https://interfere.com/~/*/settings/developer) with a **Managed** badge, and its permissions can't be changed. To rotate it, open the key and choose **Roll key**. Interfere writes the new key to your Vercel projects, and the old key keeps working for 24 hours. Redeploy to use the new key.
+
+If a project already has a variable with one of these names, Interfere leaves it untouched. The managed key then reports that `INTERFERE_API_KEY` was changed in Vercel outside Interfere.
 
 ## Trace and log drains
 
 Interfere creates and manages trace and log drains in Vercel automatically; there is no drain setting to configure.
 
-The SDK switches to drain mode automatically when a Vercel trace drain is enabled for the app, and skips the matching SDK exporter. An app without a drain keeps the SDK exporter, and on Vercel each direct export is capped at 2 seconds. See [OpenTelemetry](/sdk/opentelemetry#server-telemetry).
+The SDK switches to drain mode automatically when a Vercel trace drain is enabled for the service, and skips the matching SDK exporter. A service without a drain keeps the SDK exporter, and on Vercel each direct export is capped at 2 seconds. See [OpenTelemetry](/sdk/opentelemetry#server-telemetry).
 
 ## Permissions
 
-Interfere reads the projects you authorize and receives deployment events. When Interfere enables a drain, it creates the corresponding drain configuration in Vercel.
+The connection requests these Vercel permissions:
+
+| Permission                        | Use                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `read:project`                    | List the projects you authorize.                                         |
+| `read:deployment`                 | Read deployments and receive deployment events.                          |
+| `read-write:drains`               | Create and manage trace and log drains.                                  |
+| `read-write:project-env-vars`     | Set `INTERFERE_API_KEY` and `INTERFERE_IDENTITY_SECRET`.                 |
+| `read-write:integration-resource` | Requested by the connection. Not required for the features on this page. |
+
+Without `read-write:project-env-vars`, deployments and drains keep working, but Interfere can't edit environment variables in your projects. Set `INTERFERE_API_KEY` yourself, or update the connection's permissions in Vercel.

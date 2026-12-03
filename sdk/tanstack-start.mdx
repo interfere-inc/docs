@@ -5,7 +5,7 @@ description: "Initialize browser and server capture in a Start app."
 
 Interfere uses TanStack Start's Vite build and request middleware to capture browser sessions and server requests. The React provider connects browser capture to your route tree, while trace metadata connects browser and server work.
 
-The server integration requires Node.js. Start by creating an [app](/product/apps) in Interfere, and keep your existing router options and deployment adapter as you follow the steps below.
+You need `@tanstack/react-start` 1.168 or a later 1.x release, Vite 8.2.4 or a later Vite 8 release, React 19, and Node.js 24. The server integration requires a Node.js runtime. Keep your existing router options and deployment adapter as you follow the steps below. To follow setup in Interfere, [create a data source](/product/data/create) and choose **Frontend**.
 
 ## Setup
 
@@ -163,7 +163,7 @@ captureError(new Error("Interfere server setup test"));
 
 </CodeGroup>
 
-Check the app's event chart for incoming traffic. Keep the server running long enough to send its telemetry, then remove the test calls.
+Open the data source's **Overview** on the [Data](/product/data) page to confirm that traffic arrives. Keep the server running long enough to send its telemetry, then remove the test calls.
 
 ## Next steps
 

@@ -3,15 +3,15 @@ title: "OpenTelemetry ingestion"
 description: "Send traces, logs, and metrics from an OpenTelemetry Collector or native exporter."
 ---
 
-Send telemetry to Interfere using your existing OpenTelemetry instrumentation. You can export through a Collector or directly from your service, without installing an Interfere SDK or creating an app. Every workspace accepts OpenTelemetry data, so there is no connection to enable first.
+Send telemetry to Interfere using your existing OpenTelemetry instrumentation. You can export through a Collector or directly from your service, without installing an Interfere SDK. Every workspace accepts OpenTelemetry data, so there is no connection to enable first.
 
 ## Create a telemetry key
 
-Open [Services](https://interfere.com/~/*/services) and select **Set up OpenTelemetry**. The dialog shows the Collector exporter configuration and links to **Manage Workspace keys**. In [Developer settings](https://interfere.com/~/*/settings/developer), create a workspace API key with the **Send telemetry** permission, or use an existing key with that permission. Its API scope is `org:telemetry:write`.
+On the [Data](https://interfere.com/~/*/data) page, select **Create data source**, choose **Backend** or **Something else**, and select **Continue**. The **Set up OpenTelemetry** page shows the Collector exporter configuration and links to **Manage Workspace keys**. In [Developer settings](https://interfere.com/~/*/settings/developer), create a workspace API key with the **Send telemetry** permission, or use an existing key with that permission. Its API scope is `org:telemetry:write`.
 
-Store the returned secret as `INTERFERE_TELEMETRY_KEY` in your service or Collector environment. Keep this workspace key on the server. App public keys and release-only build keys do not provide workspace telemetry access.
+Store the returned secret as `INTERFERE_TELEMETRY_KEY` in your service or Collector environment. Keep this workspace key on the server. Keys with only release permissions do not provide telemetry access.
 
-Apps that use `@interfere/next` or `@interfere/vite` don't need a separate telemetry key: give their `INTERFERE_API_KEY` the **Send telemetry** permission, and the SDK's server runtime sends with it.
+Services that use `@interfere/next` or `@interfere/vite` don't need a separate telemetry key: give their `INTERFERE_API_KEY` the **Send telemetry** permission, and the SDK's server runtime sends with it.
 
 You can manage and revoke the key in Developer settings. See [API keys](/integrations/api-keys) for key creation and expiration settings.
 
@@ -138,7 +138,7 @@ To trace an operation of your own, use `tracer.startActiveSpan()` and end the sp
   `@interfere/node`, `@interfere/nest`, and `@interfere/elysia` are retired. Installed versions keep
   sending data, and new setups use OpenTelemetry. When migrating, replace `withSpan` with
   `tracer.startActiveSpan()`, replace `captureError` with `reportError`, and remove the retired
-  package once the service appears on the Services page.
+  package once the service appears on the Data page.
 </Note>
 
 ## Identify services and deployments
@@ -150,15 +150,15 @@ Set resource attributes in the application so a Collector forwarding multiple se
 | `service.name`                | A stable service name, such as `checkout-api`. Include it so Interfere can discover the service. |
 | `service.namespace`           | An optional grouping, such as `commerce`, that distinguishes services with the same name.        |
 | `deployment.environment.name` | The deployment environment, such as `staging` or `production`.                                   |
-| `service.version`             | The deployed version or Git commit SHA, so you can identify which code produced the telemetry.   |
+| `service.version`             | The deployed version or Git commit SHA.                                                          |
 
-Keep the service name and namespace consistent across deployments. Each discovered service appears on the [Services](/product/services) page. Discovery does not attach a service to an app or upload source maps.
+When `service.version` holds a Git commit SHA, Interfere attaches the release for that commit to the telemetry, so problems link to the deploy that produced them. If `service.version` holds a release tag instead, send the commit SHA in `vcs.ref.head.revision` or `git.commit.sha`.
 
-Services deployed as [Cloudflare Workers](/integrations/cloudflare-workers) can be [linked to an app](/product/services#link-a-service-to-an-app), which charts their traces on the app's **Overview** under **Linked OpenTelemetry services**. Logs and metrics from linked services are not charted yet.
+Keep the service name and namespace consistent across deployments. Each discovered service appears as a data source on the [Data](/product/data) page. Discovery does not upload source maps; see [Releases and source maps](/sdk/releases).
 
 ## Verify ingestion
 
-Generate a request in your service, allow its exporter to flush, then check [Services](https://interfere.com/~/*/services) for the service name. Check the exporter or Collector logs for rejected records or connection errors.
+Generate a request in your service, allow its exporter to flush, then check the [Data](https://interfere.com/~/*/data) page for the service name. Check the exporter or Collector logs for rejected records or connection errors.
 
 An HTTP `200` response can include OTLP partial-success details. Check those details before treating the entire batch as accepted.
 

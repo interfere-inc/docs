@@ -5,13 +5,17 @@ description: "Manage workspace details, domains, billing, and support access."
 icon: "/icons/ui/workspace.svg"
 ---
 
-Your workspace contains your team's apps, problems, integrations, and access settings. Open [Workspace settings](https://interfere.com/~/*/settings/workspace) to manage its name and defaults.
+Your workspace contains your team's data sources, problems, integrations, and access settings. Open [Workspace settings](https://interfere.com/~/*/settings/workspace) to manage its name and defaults.
 
 The workspace slug appears in its URL. For `interfere.com/~/acme`, use `acme` in the CLI, API, and Terraform provider.
 
 ## Data residency
 
 View your workspace's **Data residency** in [Workspace settings](https://interfere.com/~/*/settings/workspace). Workspaces currently use **Unrestricted**, which does not restrict storage or processing to a specific region. See [Data residency](/product/data-residency) for availability and scope.
+
+## Problem routing
+
+The **Problem routing** switch in the **Problems** section lets Interfere assign each new problem to the teammate best placed to handle it. When you reassign a problem manually, Interfere uses that change to improve later assignments. Changing this setting requires permission to update workspace settings.
 
 ## Workspace domains
 
@@ -20,6 +24,15 @@ Configure [verified domains](/product/workspace-domains) in **Settings → Secur
 ## Team access
 
 Invite teammates and change roles in [Members and roles](/product/members). Configure [SSO and network access](/product/security) in Security, and review administrative changes in the [Audit log](/product/audit-log).
+
+## Other settings pages
+
+| Settings page   | What it covers                                                                                         | Docs                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| **Alerts**      | Where Interfere sends problem notifications                                                            | [Notifications](/product/notifications)          |
+| **Connections** | Source code, deployment, chat, and issue-tracking integrations                                         | [Connections](/integrations/overview)            |
+| **MCP servers** | Third-party MCP servers, such as Vercel, Supabase, or Neon, that investigations can read evidence from | [Interfere bot](/product/security/interfere-bot) |
+| **Developer**   | Workspace API keys                                                                                     | [API keys](/integrations/api-keys)               |
 
 ## Personal settings
 
@@ -33,6 +46,15 @@ Open [Billing](https://interfere.com/~/*/settings/billing) to manage your plan a
 
 Support access lets the Interfere team temporarily access your workspace to troubleshoot with you, using the same access you have. It is off by default.
 
-Enable it in [Support settings](https://interfere.com/~/*/settings/support) when working with support. Choose a duration from one hour to one week. Access expires automatically, and you can revoke it earlier.
+Turn it on in [Settings → Security](https://interfere.com/~/*/settings/security) under **Access control → Support access**. Changing it requires permission to update workspace settings, which Owners and Admins have.
+
+To limit how long access lasts, turn on **Automatically disable after** and choose 1 hour, 4 hours, 1 day, or 1 week. The row then shows when access ends. Without this option, access stays on until you turn it off. You can revoke access at any time.
+
+## Leave or delete a workspace
+
+The **Danger zone** at the bottom of [Workspace settings](https://interfere.com/~/*/settings/workspace) has two actions.
+
+- **Leave workspace** removes you from the workspace. If you're the only member, delete the workspace instead. If you're the only Owner, assign another Owner before you leave.
+- **Delete workspace** permanently deletes the workspace, and it can't be recovered. Only Owners can delete a workspace, and only after removing every other member in [Team](/product/members).
 
 Contact [support@interfere.com](mailto:support@interfere.com) for help.

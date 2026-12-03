@@ -1,24 +1,53 @@
 ---
 title: "Notifications"
-description: "Choose how you receive assignments, mentions, and problem updates."
+description: "Choose how you receive problems, assignments, mentions, and workspace updates."
 sidebarTitle: "Alerts"
 icon: "/icons/ui/alerts.svg"
 ---
 
-Open [Alerts](https://interfere.com/~/*/settings/alerts) to choose which updates reach you through in-app notifications, email, and Slack.
+Open [Alerts](https://interfere.com/~/*/settings/alerts) to choose which notifications reach you and through which channels: **Inbox**, **Email**, and **Push**. The **Slack** channel appears when your workspace has [Slack](/integrations/slack) connected. Notifications sent to **Inbox** appear in the [Activity](/product/activity) panel.
 
 ## Personal notifications
 
-Set each delivery channel for problem assignments, mentions, comments, team membership requests, and status changes. Comment and status notifications apply to problems you subscribe to.
+Notifications are grouped into three sections. Some rows support only some channels.
 
-To follow a problem, open it and press <kbd>S</kbd>. Press <kbd>S</kbd> again to change your subscription.
+**Problems**
 
-## Slack notifications
+| Notification           | Sent when                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| High priority problems | A new high-priority problem opens                                                  |
+| Attention required     | An investigation needs your input to continue                                      |
+| Problem reopened       | A problem you are assigned to or subscribed to becomes active again after recovery |
+| Assignment             | A teammate assigns you a problem                                                   |
+| Problem routing        | Interfere automatically assigns you a new problem                                  |
+| Daily digest           | Once a day, with a summary of problems opened or recurring                         |
 
-Connect [Slack](/integrations/slack) to deliver workspace updates to channels. Channel routing is configured by category: problems, team activity, and collaboration.
+**Collaboration**
 
-Link your Slack identity to receive personal mentions and assignments as direct messages. Your personal delivery preferences and the workspace's channel routing control different destinations.
+| Notification  | Sent when                                      |
+| ------------- | ---------------------------------------------- |
+| Subscriptions | Someone comments on a problem you subscribe to |
+| Mentions      | Someone @mentions you in a comment             |
+| Team Requests | Someone requests to join the team              |
+| Reactions     | Someone reacts to your comments or updates     |
+
+**Workspace**
+
+| Notification       | Sent when                                  |
+| ------------------ | ------------------------------------------ |
+| Billing            | There is an invoice or payment issue       |
+| Integration status | An integration needs attention or recovers |
+
+To follow a problem, open it and press <kbd>S</kbd>, or choose **Subscribe to problem**. Press <kbd>S</kbd> again to unsubscribe.
+
+## Slack channel notifications
+
+After you [connect Slack](/integrations/slack), open the Slack connection's settings to post new problems to a channel. Choose the channel and which problems to post: **High priority**, **Medium and above**, or **All problems**. The default is **Medium and above**. Select **Send test** to check delivery.
+
+Each problem posts as a card in the channel. The card's thread gets a reply when the problem moves to recovery or is resolved. Select **Assign to me** on a card to take the problem; the thread records the change and the card shows the new owner.
+
+Your personal **Slack** settings on the Alerts page control direct messages to you, which are separate from the workspace's channel routing.
 
 ## Missing an update
 
-Check that the relevant notification type and delivery channel are enabled. For comments and status changes, confirm that you are subscribed to the problem. For Slack, check the connection and the destination configured for that category.
+Check that the notification row and delivery channel are enabled. For comments, confirm that you subscribe to the problem. For Slack, check the connection and the channel chosen for problems.

@@ -27,10 +27,10 @@ Use this connection for a GitHub Enterprise Cloud organization on a `*.ghe.com` 
 
 ## Connect your enterprise
 
-Open [Enterprise Cloud settings](https://interfere.com/~/*/settings/connections/ghe_cloud) and enter your host, such as `acme.ghe.com`. Complete app registration, then install the dedicated GitHub App and select the repositories it can read.
+Open [Enterprise Cloud settings](https://interfere.com/~/*/settings/connections/ghe_cloud) and enter your host, such as `acme.ghe.com`. Complete app registration, then install the dedicated GitHub App and select the repositories it can access. The app requests the same [permissions](/integrations/github#repository-access) as the GitHub.com app, and supports [team sync](/integrations/github#sync-github-teams).
 
-Link each repository to its [app](/product/apps) with the **Source** row in the app's sidebar. For a monorepo, choose the app's subdirectory.
+Link each repository to its [data source](/product/data) with the **Source** row in the data source's sidebar. For a monorepo, choose the data source's subdirectory.
 
 ## Check release context
 
-After deploying with the SDK build plugin, open the app's [Releases](/product/apps/releases) and check the commit. See [SDK release configuration](/sdk/releases) for build setup.
+After deploying with the SDK build plugin, open the data source's [releases](/product/data/releases) and check the commit. See [SDK release configuration](/sdk/releases) for build setup.

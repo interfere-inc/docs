@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare Workers"
-description: "Connect Worker deployments to their source commits."
+description: "Track Worker deployments and forward Worker traces and logs."
 icon: "/icons/tech/cloudflare-workers/original.svg"
 ---
 
@@ -23,13 +23,34 @@ icon: "/icons/tech/cloudflare-workers/original.svg"
   />
 </Frame>
 
-Connect Cloudflare to track Worker versions and associate deployments with releases.
+Connect Cloudflare to track Worker versions, associate deployments with releases, and send Worker traces and logs to Interfere.
 
 ## Connect Cloudflare
 
-Open [Cloudflare settings](https://interfere.com/~/*/settings/connections/cloudflare) and authorize the connection. On the **Destinations** tab, find the Worker and choose **Link to App** to link it to its Interfere app.
+Open [Cloudflare settings](https://interfere.com/~/*/settings/connections/cloudflare) and authorize the connection. A workspace connects one Cloudflare account. If you authorize several accounts in Cloudflare's consent screen, Interfere asks you to choose one and authorize again.
 
-If your account can access multiple Cloudflare accounts, the integration connects the first accessible account. Check that the expected Workers appear before linking an app.
+After you connect, Interfere finds the account's Workers and lists each one as a data source on the [Data page](/product/data). A Worker that serves only static assets is not listed. When you deploy one Worker to several Wrangler environments, its scripts appear as one data source, with each script recorded under its environment.
+
+## Keep Worker telemetry flowing
+
+Interfere creates two Cloudflare observability destinations for each Worker, one for traces and one for logs, within a few minutes of finding it. The **Destinations** tab in Cloudflare settings lists each Worker with its trace and log destination names.
+
+`wrangler deploy` replaces a Worker's destinations with the ones in its Wrangler configuration. Interfere re-attaches its destinations after each deploy. To avoid a gap after deploying, add both names to your Wrangler configuration alongside your own destinations:
+
+```jsonc wrangler.jsonc
+{
+  "observability": {
+    "traces": {
+      "destinations": ["TRACE_DESTINATION_NAME"],
+    },
+    "logs": {
+      "destinations": ["LOG_DESTINATION_NAME"],
+    },
+  },
+}
+```
+
+Copy the names from the **Destinations** tab. Metrics don't use a Cloudflare destination; they arrive through the Interfere SDK.
 
 ## Tag deployments with the commit
 
@@ -45,12 +66,19 @@ Use a raw commit SHA of 7 to 40 hexadecimal characters. Tags such as `release-ab
 
 ## Verify the release
 
-After deploying, open the app's releases and check that the Worker version links to the expected commit. Untagged deployments still appear as releases, but have no source commit link.
-
-The deployment connection tracks versions. Install an SDK in your app separately to capture application telemetry.
+After deploying, open the data source's [releases](/product/data/releases) and check that the Worker version links to the expected commit. Untagged deployments still appear as releases, but have no source commit link.
 
 ## Permissions and reconnection
 
-Interfere requests `memberships.read` to list accessible accounts and `workers-scripts.read` to list Workers. `offline_access` keeps the connection authenticated between visits.
+Interfere requests these Cloudflare scopes:
+
+| Scope                         | Use                                                              |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `memberships.read`            | List the accounts you authorize.                                 |
+| `workers-scripts.read`        | List Workers and their versions.                                 |
+| `workers-scripts.write`       | Re-attach Interfere's observability destinations after a deploy. |
+| `workers-observability.read`  | Read the account's observability destinations.                   |
+| `workers-observability.write` | Create the trace and log destinations for each Worker.           |
+| `offline_access`              | Keep the connection authenticated between visits.                |
 
 If access expires or is revoked, reconnect in [Connections](https://interfere.com/~/*/settings/connections).

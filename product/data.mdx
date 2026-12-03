@@ -1,0 +1,85 @@
+---
+title: "Data"
+description: "Review the data sources sending telemetry to your workspace and configure each one."
+icon: "/icons/ui/layers.svg"
+---
+
+Open [Data](https://interfere.com/~/*/data) to see every data source in your workspace. A data source is one service that sends telemetry to Interfere: a website instrumented with the Interfere SDK, or an API, worker, database or other service that exports OpenTelemetry. The API, CLI and Terraform call a data source a **service**. Viewing Data requires permission to read integration settings (`org:integration_settings:read`).
+
+## How data sources appear
+
+Interfere adds a data source when telemetry arrives with a `service.name` it has not seen, grouped by `service.namespace` when you set one. A frontend you set up from [Create data source](/product/data/create) appears once the site sends its first data. Keep `service.name` stable across deployments so each service stays one data source; [OpenTelemetry ingestion](/sdk/otel-ingestion#identify-services-and-deployments) lists the resource attributes Interfere reads.
+
+## Read the cards
+
+Each card shows the data source's name and, below it, its framework (such as Next.js), the platform it reports from (such as Node.js or Cloudflare), or its namespace. The chart and rate show events per minute over the past 24 hours. The footer counts open problems, shows **Outdated SDK** when the Interfere SDK has a newer version, and ends with a status icon:
+
+| Status                      | Meaning                                                                           |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| **Receiving events**        | Telemetry arrived in the last 24 hours.                                           |
+| **Not receiving events**    | The data source sent telemetry before, but none in the last 24 hours.             |
+| **No events yet**           | The data source has not sent anything. Assets-only Cloudflare Workers never will. |
+| **Setup incomplete**        | A frontend setup is in progress. Select the card to resume it.                    |
+| **Waiting for PR to merge** | The setup pull request is open. Merge and deploy it to finish setup.              |
+
+Cards with a setup in progress come first, then the busiest data sources. Use **Search data sources...** to filter by name or namespace.
+
+## Archive or delete data sources
+
+Select **Edit data sources** (the pencil) to choose cards, or press `⌘A` / `Ctrl+A` to select all of them. With cards selected:
+
+- **Archive** hides the selected data sources from the page. Select **Show archived data sources** to list them again, then **Unarchive** to restore them. The archive button appears only when something is archived.
+- **Delete data sources** removes them after confirmation. You can't undo this. Deleting an OpenTelemetry source keeps the telemetry it already sent, and a source that is still sending telemetry reappears until it stops.
+
+## Data source detail
+
+Select a card to open its detail page. The **Overview** tab charts the data source over a window of 4, 8, 12 or 24 hours, chosen above the charts.
+
+| Chart                                                                                    | Shows                                                              |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Spans**, **Logs**, **Metrics**                                                         | Telemetry volume per hour.                                         |
+| **External requests**                                                                    | Outbound requests by host, when the service's traces include them. |
+| **Error occurrences**                                                                    | Error occurrences over time.                                       |
+| **Failed requests**                                                                      | Requests that failed.                                              |
+| **Latency**                                                                              | Request latency, with the p75 as its headline value.               |
+| **Largest Contentful Paint**, **Interaction to Next Paint**, **Cumulative Layout Shift** | p75 Web Vitals, shown when a website reports them.                 |
+
+Markers on the charts flag problems; select one to open the problem. Below the charts, **Endpoints** lists the busiest endpoints; select **View all** for the full list.
+
+The **History** tab lists problems resolved in this data source, newest first.
+
+### Endpoints
+
+The endpoints page switches between **Server routes**, timed on your server, and **Browser requests**. Each row shows **Requests**, **Failed**, and **p50**, **p75** and **p95** latency for the selected window. Select an endpoint to see its request and failure counts, its latency over time, and example requests such as the latest failure and the slowest request. Open an example to inspect its trace.
+
+### Sidebar
+
+The sidebar describes the data source:
+
+- **Status** uses the labels from the card. **Platform**, **SDK** and **First seen** appear once Interfere knows them, and **Last seen** shows when telemetry last arrived.
+- **Environment** appears when the service reports problems from one environment only.
+- **Source** links the data source to the [GitHub](/integrations/github) repository, and optionally the directory, that holds its code, so investigations can read the code behind an error.
+- **Destination** links the data source to where it deploys, such as a [Vercel](/integrations/vercel) project or a [Cloudflare Worker](/integrations/cloudflare-workers), so releases and deployments line up with its telemetry.
+- **Latest release** shows the newest release, per environment when there are several. Pick an environment, or **All environments**, from the menu in the page header. Select **View all** to open [Releases](/product/data/releases).
+- **Open problems** lists the data source's open problems. Select **View all** to open them in the [Inbox](/product/inbox).
+
+Changing **Source** or **Destination** requires permission to manage integration settings. The [audit log](/product/audit-log) records repository links as **Service repository linked**.
+
+### Environments
+
+Open the menu on an environment in **Latest release** to change how Interfere treats it across the workspace:
+
+- **Report problems**: findings in this environment open problems. Turning it off stops new problems; existing ones stay.
+- **Production environment**: problems seen only outside production skip Slack and push notifications.
+- **Delete environment** hides the environment from the list. Releases keep their environment, nothing is unlinked, and the environment reappears the next time you deploy or send telemetry to it.
+
+## Website settings
+
+Frontend data sources have extra settings in the sidebar:
+
+- **Data source type**: choose **Public website** for a marketing site or other entry point for new customers, or **App / Dashboard** for a site that requires users to sign in.
+- **Tracking domains**: select **Add tracking domain** to send telemetry through your own subdomain, such as `int.acme.com`, for more reliable user tracking and [session replays](/product/session-replay). Setup shows the DNS record to create.
+- **Session replays**: choose **Off**, **Known users only**, or **Known and anonymous users**. For anonymous users, **Always** records every anonymous visit and **On error** records anonymous visits only once an error occurs.
+- **Console logs**, **Page events** and **Rage clicks** turn those SDK features on or off.
+
+Changing these settings requires permission to manage services.

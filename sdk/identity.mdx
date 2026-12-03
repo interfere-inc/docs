@@ -87,9 +87,12 @@ Use a stable internal user ID for `identifier`. An email can change, so it shoul
 | `email`      | Email address                           |
 | `avatar`     | Avatar URL                              |
 | `traits`     | Additional user properties              |
+| `company`    | Optional company attributes             |
 | `signature`  | Optional server-computed signature      |
 
-Set `source.type` to `clerk`, `auth0`, `workos`, or `custom`. Set `source.name` to the provider's display name.
+Set `source.type` to `clerk`, `auth0`, `workos`, or `custom`. For the named providers, `source.name` must be `Clerk`, `Auth0`, or `WorkOS`. For `custom`, set it to your provider's display name. With `clerk`, `identifier` must be the raw Clerk user ID, which starts with `user_`.
+
+Set `company.tier` to a label such as `enterprise`, up to 100 characters. Interfere creates the tier the first time it sees it.
 
 Wait until your authentication system has loaded before rendering `SyncIdentity`. Pass `null` after sign-out to clear identity and start a new anonymous session. Identity calls are deduplicated per session. Read the current session ID with `useSession` from your framework's provider package.
 
@@ -113,9 +116,7 @@ import { createHmac } from "node:crypto";
 export function identitySignature(identifier: string) {
   const secret = process.env.INTERFERE_IDENTITY_SECRET;
 
-  return secret
-    ? createHmac("sha256", secret).update(identifier).digest("hex")
-    : undefined;
+  return secret ? createHmac("sha256", secret).update(identifier).digest("hex") : undefined;
 }
 ```
 

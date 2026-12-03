@@ -78,19 +78,39 @@
     },
     {
       "source": "/product/surfaces",
-      "destination": "/product/apps"
+      "destination": "/product/data"
     },
     {
       "source": "/product/surfaces/create",
-      "destination": "/product/apps/create"
+      "destination": "/product/data/create"
     },
     {
       "source": "/product/surfaces/releases",
-      "destination": "/product/apps/releases"
+      "destination": "/product/data/releases"
+    },
+    {
+      "source": "/product/apps",
+      "destination": "/product/data"
+    },
+    {
+      "source": "/product/apps/create",
+      "destination": "/product/data/create"
+    },
+    {
+      "source": "/product/apps/releases",
+      "destination": "/product/data/releases"
+    },
+    {
+      "source": "/product/observability",
+      "destination": "/product/data"
+    },
+    {
+      "source": "/product/services",
+      "destination": "/product/data"
     },
     {
       "source": "/product/knowledge",
-      "destination": "/product/services"
+      "destination": "/product/data"
     },
     {
       "source": "/sdk/node",

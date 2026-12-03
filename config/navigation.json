@@ -19,15 +19,13 @@
               "expanded": false
             },
             "product/activity",
-            "product/observability",
             {
-              "group": "Apps",
-              "root": "product/apps",
-              "pages": ["product/apps/create", "product/apps/releases"],
+              "group": "Data",
+              "root": "product/data",
+              "pages": ["product/data/create", "product/data/releases"],
               "icon": "/icons/ui/layers.svg",
               "expanded": false
             },
-            "product/services",
             "product/users",
             "product/companies"
           ]

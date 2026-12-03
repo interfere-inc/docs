@@ -6,7 +6,7 @@ This repository publishes the Interfere documentation through Mintlify. Pages us
 
 Verify instructions against the corresponding product or SDK implementation. Treat a release status explicitly supplied by the maintainer as authoritative. Never invent command flags, API paths, permissions, or setup steps.
 
-A workspace belongs to the team using Interfere. An app is a frontend or service that team monitors; the API and Terraform call it a surface. A company is a customer account in that app. Problems group related occurrences; findings and telemetry provide investigation evidence.
+A workspace belongs to the team using Interfere. A data source is one service that team monitors, such as a website or a backend API, and appears on the **Data** page. Say "data source" when describing the Data page and "service" for SDK, OpenTelemetry, API, CLI and Terraform concepts such as `serviceName`, `service.name` and `interfere_service`. Apps and surfaces no longer exist; mention them only in migration notes. "App" in the general sense of the customer's application is fine. A company is a customer account in that application. Problems group related occurrences; findings and telemetry provide investigation evidence.
 
 ## Writing
 
