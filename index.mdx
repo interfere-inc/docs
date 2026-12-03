@@ -9,7 +9,7 @@ Start in the Inbox. Open a problem to read the investigation, check its evidence
 
 <CardGroup cols={2}>
   <Card title="Set up Interfere" icon="/icons/ui/rocket.svg" href="/quickstart">
-    Connect an app and verify that its first events arrive.
+    Create a workspace, add a data source, and verify that its first events arrive.
   </Card>
   <Card title="Investigate a problem" icon="/icons/ui/bug.svg" href="/product/problems">
     Follow an error from its symptoms to the supporting code and traces.
@@ -24,8 +24,8 @@ Read [How Interfere works](/product/overview) for the relationship between event
 
 Install the SDK for [Next.js](/sdk/next-js), [Vite and React](/sdk/vite), or [TanStack Start](/sdk/tanstack-start). Send OpenTelemetry from [NestJS](/sdk/nestjs), [Node.js](/sdk/otel-ingestion#node-js), and other services. Connect [GitHub](/integrations/github) so investigations can reference your source code.
 
-Each thing you monitor, such as a frontend or backend service, is an **app**. Your team's **workspace** contains those apps, their problems, and your integrations.
+Each service you monitor, such as a website or a backend API, is a **data source**; the API, CLI and Terraform call it a **service**. Your team's **workspace** contains those data sources, their problems, and your integrations. See [Data](/product/data).
 
 ## Work from your own tools
 
-Use [AI Agents](/integrations/plugins) or [MCP](/integrations/mcp) to investigate from your editor, the [CLI](/integrations/cli) to inspect problems from a terminal, and [Terraform](/integrations/terraform) to manage apps. The [TypeScript Platform SDK](/platform-sdk/typescript) supports custom API workflows.
+Use [AI Agents](/integrations/plugins) or [MCP](/integrations/mcp) to investigate from your editor, the [CLI](/integrations/cli) to inspect problems from a terminal, and [Terraform](/integrations/terraform) to manage services and workspace settings. The [TypeScript Platform SDK](/platform-sdk/typescript) supports custom API workflows.

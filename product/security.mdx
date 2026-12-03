@@ -10,13 +10,19 @@ Manage who can sign in, how teammates join, and which networks can reach your wo
 
 ## Choose the control you need
 
-| Task                                 | Setting                                                    |
-| ------------------------------------ | ---------------------------------------------------------- |
-| Choose permitted sign-in methods     | [Identity providers](/product/security/identity-providers) |
-| Use your company's identity provider | [Single sign-on](/product/security/sso)                    |
-| Synchronize members and groups       | [Directory sync](/product/security/scim)                   |
-| Invite teammates by email domain     | [Verified domains](/product/workspace-domains)             |
-| Restrict access by IP, CIDR, or ASN  | [Network access](/product/network-access)                  |
+The Security page has four sections.
+
+| Section        | Setting                                                                  | Docs                                                                |
+| -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Access control | **Sign-in methods**: choose permitted sign-in methods                    | [Identity providers](/product/security/identity-providers)          |
+| Access control | **Single sign-on**: use your company's identity provider                 | [Single sign-on](/product/security/sso)                             |
+| Access control | **Support access**: let Interfere support troubleshoot in your workspace | [Support access](/product/settings#support-access)                  |
+| Domains        | **Workspace creation**: let people at your domains create workspaces     | [Workspace creation](/product/workspace-domains#workspace-creation) |
+| Domains        | Verify email domains and choose how teammates join                       | [Verified domains](/product/workspace-domains)                      |
+| Directory sync | Synchronize members and groups                                           | [Directory sync](/product/security/scim)                            |
+| Network access | Restrict access by IP, CIDR, or ASN                                      | [Network access](/product/network-access)                           |
+
+Domains, Directory sync, Network access, Single sign-on, and Workspace creation require Enterprise.
 
 ## Authentication and provisioning
 
@@ -67,7 +73,7 @@ Connect your company's identity provider and manage its active connection in Sec
 
 ## Roles and permissions
 
-Assign Owner, Admin, or Member access in [Members and roles](/product/members). Review administrative changes in the [Audit log](/product/audit-log).
+Assign Owner, Admin, Developer, Product, Support, Viewer, Billing, or Auditor roles in [Members and roles](/product/members). Review administrative changes in the [Audit log](/product/audit-log).
 
 ## Network access <EnterpriseBadge />
 

@@ -38,7 +38,7 @@ export async function register() {
 
 ## Send your provider's traces to Interfere
 
-On Vercel, enable a [Vercel trace drain](/integrations/vercel#trace-and-log-drains) for the app. Elsewhere, point your provider's OTLP exporter at Interfere with the same `INTERFERE_API_KEY` the SDK uses. The key needs the **Send telemetry** permission.
+On Vercel, enable a [Vercel trace drain](/integrations/vercel#trace-and-log-drains) for the project. Elsewhere, point your provider's OTLP exporter at Interfere with the same `INTERFERE_API_KEY` the SDK uses. The key needs the **Send telemetry** permission. A Collector or a service without the Interfere SDK uses a separate workspace key stored as `INTERFERE_TELEMETRY_KEY`, as described in [OpenTelemetry ingestion](/sdk/otel-ingestion#create-a-telemetry-key).
 
 ```bash
 OTEL_EXPORTER_OTLP_ENDPOINT="https://api.interfere.com/drain"
@@ -68,4 +68,4 @@ Static pages and Edge-rendered pages start separate browser traces. Capture stil
 
 The Node.js and Edge server runtimes send with `INTERFERE_API_KEY` when it is set where the server runs. Give the key the **Send telemetry** permission. Without it, the server sends with the release token that the build baked into the server bundle.
 
-Under `@vercel/otel`, a direct OTLP exporter flushes inside `waitUntil`, so each invocation stays billed until the export finishes. With a [Vercel trace drain](/integrations/vercel#trace-and-log-drains) enabled for the app, the SDK switches to drain mode automatically and avoids that cost: Vercel ships spans out of process. Without a drain, the SDK exports directly and caps each export on Vercel at 2 seconds.
+Under `@vercel/otel`, a direct OTLP exporter flushes inside `waitUntil`, so each invocation stays billed until the export finishes. With a [Vercel trace drain](/integrations/vercel#trace-and-log-drains) enabled for the project, the SDK switches to drain mode automatically and avoids that cost: Vercel ships spans out of process. Without a drain, the SDK exports directly and caps each export on Vercel at 2 seconds.

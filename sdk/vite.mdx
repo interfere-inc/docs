@@ -5,7 +5,7 @@ description: "Capture errors and sessions in a React app built with Vite."
 
 `@interfere/vite` captures browser errors and sessions from your React app. Its build plugin connects those events to a release and uploads source maps for readable stack traces.
 
-You need Vite 5 or later, React 19 or later, and Node.js 20 or later. For a server-rendered Start app, follow [TanStack Start](/sdk/tanstack-start).
+You need Vite 8.2.4 or a later Vite 8 release, React 19, and Node.js 24. For a server-rendered Start app, follow [TanStack Start](/sdk/tanstack-start).
 
 ## Setup
 
@@ -98,7 +98,7 @@ import { capture } from "@interfere/vite/init";
 capture(new Error("Interfere setup test"));
 ```
 
-Open your app's event chart to confirm that traffic arrives, then remove the test call.
+Open the data source's **Overview** on the [Data](/product/data) page to confirm that traffic arrives, then remove the test call.
 
 <Accordion title="Run capture only in production">
 

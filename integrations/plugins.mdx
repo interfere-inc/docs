@@ -1,21 +1,41 @@
 ---
 title: "AI Agents"
-description: "Install Interfere's MCP connection and investigation skill in your editor."
+description: "Install Interfere's MCP connection and skills in your coding agent."
 icon: "/icons/ui/agents.svg"
 ---
 
-The Interfere plugin connects your editor to the [MCP](/integrations/mcp) and adds a skill for investigating production problems. You need an Interfere account with access to the workspace you want to inspect.
+The Interfere plugin connects your coding agent to the [MCP](/integrations/mcp) and adds two skills: `setup` adds the Interfere SDK to a project, and `investigate` investigates production problems. You need an Interfere account with access to the workspace you want to inspect.
 
 ## Claude Code
 
-Install from [Interfere's Claude plugin marketplace](https://github.com/interfere-inc/plugins/blob/main/.claude-plugin/marketplace.json) by running these commands inside Claude Code:
+Install from [Interfere's Claude plugin marketplace](https://github.com/interfere-inc/plugins/blob/main/.claude-plugin/marketplace.json) from your terminal:
 
-```text
-/plugin marketplace add interfere-inc/plugins
-/plugin install interfere@interfere-plugin-marketplace
+```bash
+claude plugin marketplace add interfere-inc/plugins
+claude plugin install interfere@interfere-plugin-marketplace
 ```
 
+Inside Claude Code, the equivalent commands are `/plugin marketplace add interfere-inc/plugins` and `/plugin install interfere@interfere-plugin-marketplace`.
+
 Open `/mcp`, connect your Interfere account, and select your workspace.
+
+## Codex
+
+Add the marketplace and install the plugin:
+
+```bash
+codex plugin marketplace add https://github.com/interfere-inc/plugins.git
+codex plugin add interfere@interfere-plugin-marketplace
+```
+
+If your Codex version has no plugin commands, add the MCP server directly and sign in:
+
+```bash
+codex mcp add interfere --url https://mcp.interfere.com/mcp
+codex mcp login interfere
+```
+
+The direct connection does not include the skills.
 
 ## Cursor
 
@@ -38,7 +58,7 @@ Investigate recent checkout errors in my Interfere workspace. Identify the
 release, affected sessions, and evidence supporting the likely cause.
 ```
 
-Include your workspace and app if you have more than one. Ask for links to the problem, affected sessions, and supporting traces so you can inspect the evidence in Interfere.
+Include your workspace and service if you have more than one. Ask for links to the problem, affected sessions, and supporting traces so you can inspect the evidence in Interfere.
 
 ## Connection permissions
 

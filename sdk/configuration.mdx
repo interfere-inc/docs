@@ -36,9 +36,19 @@ SDK 13.2 and later no longer read `INTERFERE_PUBLIC_KEY` or `VITE_INTERFERE_PUBL
 
 ## Environments
 
-On Vercel and Cloudflare, the SDK reads the environment from the platform. On other hosts it falls back to `NODE_ENV`. To label a self-hosted staging deployment, set `INTERFERE_ENVIRONMENT=staging` in its environment.
+The SDK labels telemetry with the first value it finds:
 
-Interfere filters local-like environments such as `development`, `local`, and `test` before ingestion. Verify on a deployed environment such as a preview or staging deployment, or change environment filtering for the app.
+1. `INTERFERE_ENVIRONMENT`
+2. `VERCEL_ENV`
+3. `NODE_ENV`
+4. The bundler's build mode, such as `production` for `vite build`
+5. `development`
+
+`INTERFERE_ENVIRONMENT` overrides the platform values. Releases read it first too, then `CLOUDFLARE_ENV` on Cloudflare and `VERCEL_TARGET_ENV` or `VERCEL_ENV` on Vercel. To label a staging deployment, set `INTERFERE_ENVIRONMENT=staging` in its environment.
+
+Interfere filters out `development` telemetry by default, so verify your setup on a deployed environment such as a preview or staging deployment.
+
+The browser SDK does not start on pages opened from a `file:` URL.
 
 ## Capture features
 
@@ -59,7 +69,7 @@ For example, disable replay and page events:
 <InterfereProvider plugins={{ replay: false, pageEvents: false }}>{children}</InterfereProvider>
 ```
 
-Set `init({ tracing: false })` to omit browser tracing. Set `errorBoundary={false}` on the provider if you already report React render errors through another boundary.
+Set `init({ tracing: false })` to omit browser tracing. Set `captureRenderErrors={false}` on the provider if you already report React render errors through another boundary.
 
 ## Custom ingest domain
 

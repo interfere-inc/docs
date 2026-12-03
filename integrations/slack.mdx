@@ -1,6 +1,6 @@
 ---
 title: "Slack"
-description: "Send workspace updates to channels and personal notifications to teammates."
+description: "Post problems to a channel and send personal notifications to teammates."
 icon: "/icons/tech/slack/original.svg"
 ---
 
@@ -23,32 +23,47 @@ icon: "/icons/tech/slack/original.svg"
   />
 </Frame>
 
-Connect Slack to send problem updates to a team channel and mentions or assignments to the people involved.
+Connect Slack to post new problems to a team channel and send mentions or assignments to the people involved.
 
 ## Connect a workspace
 
-Open [Slack settings](https://interfere.com/~/*/settings/integrations/slack) and authorize Interfere in the Slack workspace you want to use.
+Open [Slack settings](https://interfere.com/~/*/settings/connections/slack) and authorize Interfere in the Slack workspace you want to use.
 
-## Route notifications to channels
+## Post problems to a channel
 
-Choose a channel for each category:
+On the **Configuration** tab in Slack settings, choose a channel in the **Problems** row and the problems to post:
 
-| Category      | Updates                                                    |
-| ------------- | ---------------------------------------------------------- |
-| Problems      | New problems, regressions, and recoveries                  |
-| Team activity | New apps, connection installs, and member join events      |
-| Collaboration | Mentions, assignments, reactions, and subscription updates |
+| Option               | Posts                              |
+| -------------------- | ---------------------------------- |
+| **High priority**    | High-priority problems only        |
+| **Medium and above** | Medium- and high-priority problems |
+| **All problems**     | Every new problem                  |
 
-For example, send problems to your engineering alerts channel and team activity to a separate workspace channel.
+**Medium and above** is the default. If no channels appear, invite the Interfere bot to a channel first. Choose **Send test** to check delivery.
+
+## Work from the alert thread
+
+Each problem alert has an **Assign to me** button. When someone assigns the problem, Interfere replies in the alert's thread and mentions the new owner and any previous owner.
+
+Interfere also replies in the thread when the problem moves to in recovery or is resolved. A problem that comes back gets a new alert in the channel.
 
 ## Receive personal messages
 
-Connect your Slack identity so Interfere can send mentions and assignments to you as direct messages. Choose personal delivery preferences in [Notifications](/product/notifications).
+When Slack is connected, [Notifications](/product/notifications) settings show a **Slack** column. Interfere matches each teammate to their Slack account by email and sends the notifications they choose as direct messages.
 
 ## Permissions
 
-The connection requests permission to send messages, open direct messages, list channels, and match teammates by Slack identity and email. It also uses assistant and canvas permissions for its Slack views and problem previews.
+The connection requests these Slack scopes:
+
+| Scope                             | Use                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `chat:write`, `chat:write.public` | Post alerts and replies, including in public channels the bot hasn't joined. |
+| `incoming-webhook`                | Post to the channel chosen during installation.                              |
+| `channels:read`, `groups:read`    | List public and private channels for routing.                                |
+| `users:read`, `users:read.email`  | Match teammates to their Slack accounts by email.                            |
+| `links:read`, `links:write`       | Show previews for Interfere links shared in Slack.                           |
+| `assistant:write`                 | Run Interfere's assistant in Slack.                                          |
 
 ## Reconnect
 
-If the app is removed or access is revoked, reconnect from Slack settings. Existing channel routing is restored when you reconnect. Check that those channels still exist and are the destinations you want to use.
+If the app is removed or access is revoked, reconnect from Slack settings. Then check the **Problems** row on the **Configuration** tab and send a test message.

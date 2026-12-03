@@ -32,9 +32,17 @@ export INTERFERE_WORKSPACE=your-workspace
 interfere problems list
 ```
 
-Sign-in opens your browser. Sign in to Interfere, then set `INTERFERE_WORKSPACE` to the workspace slug from its URL. For `interfere.com/~/acme`, use `acme`.
+Sign-in opens your browser. Sign in to Interfere, then set `INTERFERE_WORKSPACE` to the workspace slug from its URL. For `interfere.com/~/acme`, use `acme`. The CLI stores credentials in your operating system's credential store and refreshes expired access tokens automatically.
 
 Native binaries support macOS on Apple Silicon and Intel, Linux on ARM64 and x64, and Windows on x64. Keep optional dependencies enabled so installation can select the binary for your platform.
+
+### Sign in without a browser
+
+```bash
+interfere login --device
+```
+
+Device sign-in prints a one-time code and a URL. Open the URL in any browser and enter the code; the CLI finishes signing in on its own. The CLI chooses device sign-in automatically over SSH, in CI, and on Linux without a display. Pass `--no-browser` to print the sign-in URL instead of opening it. If device sign-in is unavailable, the CLI says so; use browser sign-in or set `INTERFERE_ACCESS_TOKEN` instead.
 
 ## Discover commands and arguments
 
@@ -47,11 +55,21 @@ interfere problems get --schema
 interfere problems get --args.problem-id PROBLEM_ID
 ```
 
+Commands are grouped by product area, including `problems`, `findings`, `services`, `companies`, `users`, `audit`, `billing`, `notifications`, `scim`, `support`, and `keys`. Run `--help` on a group to list its commands.
+
 Workspace operations use `INTERFERE_WORKSPACE` or an explicit `--workspace` flag:
 
 ```bash
 interfere problems list --workspace acme
 ```
+
+## Use profiles
+
+Named profiles store a workspace and credentials, so you can switch between workspaces without changing environment variables. Run `interfere profiles --help` to create, list, and select profiles. Explicit flags override profile values, and profile values override environment variables.
+
+## Read and update services
+
+Interfere organizes telemetry by service. Use `interfere services --help` to list service reads and settings commands. The settings commands set a service's type or replace its website settings. Read the service first and keep the settings you are not changing, and use the command's `--schema` to inspect the full settings object.
 
 ## Inspect a problem
 
@@ -87,16 +105,26 @@ Errors in machine output modes are also JSON on stdout, with a nonzero exit stat
 
 ## Credentials
 
-| Variable                 | Purpose                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------ |
-| `INTERFERE_WORKSPACE`    | Default workspace slug.                                                                    |
-| `INTERFERE_ACCESS_TOKEN` | User access token for noninteractive requests.                                             |
-| `INTERFERE_SECRET_KEY`   | Secret key for API operations that accept key authentication. Its scopes determine access. |
-| `INTERFERE_PUBLIC_KEY`   | Public app key for ingestion operations.                                                   |
+| Variable                 | Purpose                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `INTERFERE_WORKSPACE`    | Default workspace slug.                                                                          |
+| `INTERFERE_ACCESS_TOKEN` | User access token for noninteractive requests.                                                   |
+| `INTERFERE_SECRET_KEY`   | Workspace secret for API operations that accept key authentication. Its scopes determine access. |
+| `INTERFERE_ENVIRONMENT`  | `production` by default. Set to `preview` to use the preview environment.                        |
 
-Credentials are specific to the operations that accept them. A release-only key cannot manage workspace resources. See [API keys](/integrations/api-keys) for scope and expiry behavior.
+Credentials are specific to the operations that accept them. A key with only `release:write` cannot manage workspace resources. See [API keys](/integrations/api-keys) for scope and expiry behavior.
 
-The SDK build plugins read `INTERFERE_API_KEY`. The CLI reads `INTERFERE_SECRET_KEY`; use the variable expected by the tool you are running.
+The SDK build plugins read the workspace secret from `INTERFERE_API_KEY`. The CLI reads it from `INTERFERE_SECRET_KEY`; use the variable expected by the tool you are running. `INTERFERE_PUBLIC_KEY` and `--public-key` are deprecated and not used for new setups.
+
+## Preview environment
+
+```bash
+export INTERFERE_ENVIRONMENT=preview
+interfere auth login --scheme oauth-preview
+interfere problems list --workspace your-preview-workspace
+```
+
+Preview uses a separate OAuth client, API endpoint, and stored credential. Use separate profiles for workspaces in different environments.
 
 ## Build automation
 

@@ -1,10 +1,10 @@
 ---
 title: "Terraform"
-description: "Manage workspace settings, apps, and private API keys."
+description: "Manage workspace settings, services, domains, network rules, and API keys."
 icon: "/icons/tech/terraform/original.svg"
 ---
 
-The Interfere Terraform provider manages existing workspace settings, apps, and private API keys. The provider and API call an app a surface, so resources, attributes, and scopes use that name.
+The Interfere Terraform provider manages settings for an existing workspace: its name and security settings, service settings, tracking and verified domains, network rules, SCIM group role mappings, and workspace API keys. It does not create or delete workspaces or services.
 
 ## Configure the provider
 
@@ -14,7 +14,8 @@ Add the provider to your Terraform configuration:
 terraform {
   required_providers {
     interfere = {
-      source = "interfere-inc/interfere"
+      source  = "interfere-inc/interfere"
+      version = "~> 1.0"
     }
   }
 }
@@ -22,123 +23,216 @@ terraform {
 provider "interfere" {}
 ```
 
-Follow [Create a workspace key](/integrations/api-keys#create-a-workspace-key) to sign in with the CLI and create your first Terraform credential. Configure your shell or CI secret manager to supply the returned secret as `INTERFERE_TOKEN`. App management requires these scopes:
+The provider reads its credential from `INTERFERE_TOKEN`. Follow [Create a workspace key](/integrations/api-keys#create-a-workspace-key) to create a key for Terraform, then have your shell or CI secret manager supply the secret as `INTERFERE_TOKEN`. Grant the key the scopes listed below for each resource you manage. A key with only `release:write` cannot manage workspace resources.
 
-- `org:surfaces:read`
-- `org:surfaces:write`
-- `org:surfaces:delete`
+| Provider argument | Purpose                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `token`           | Workspace API key, session, or delegated OAuth access token. Defaults to `INTERFERE_TOKEN`.         |
+| `base_url`        | API URL. Defaults to `https://api.interfere.com`.                                                   |
+| `headers`         | Extra HTTP headers for an authenticated API proxy, such as Cloudflare Access. Values are sensitive. |
 
-Use a workspace API key for unattended runs. A release-only app key cannot manage workspace resources.
+Workspace security settings, domains, and SCIM role mappings accept workspace API keys and session tokens but reject delegated OAuth access tokens. Use a workspace API key for unattended runs.
+
+## Resources
+
+| Resource                             | Manages                                                      | Credential scopes                                                                                             | Import ID                     |
+| ------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `interfere_workspace`                | Name, slug, and security settings of an existing workspace   | `org:workspace_basics:read`, `org:workspace_basics:write`, and `org:workspace_auth:write` for sign-in methods | `workspace-slug`              |
+| `interfere_service`                  | Type and website settings of an existing service             | `org:integration_settings:read`, `org:services:write`                                                         | `workspace-slug/service-uuid` |
+| `interfere_tracking_domain`          | A tracking hostname and its verification status              | `org:workspace_domains:read`, `org:workspace_domains:write`                                                   | `workspace-slug/domain-uuid`  |
+| `interfere_network_rules`            | The full list of networks allowed to reach the workspace     | `org:workspace_auth:read`, `org:workspace_auth:write`                                                         | `workspace-slug`              |
+| `interfere_verified_domain`          | A workspace email domain and its enrollment mode             | `org:workspace_domains:read`, `org:workspace_domains:write`                                                   | `workspace-slug/domain-name`  |
+| `interfere_scim_group_role_mappings` | Workspace roles for a SCIM directory's groups                | `org:workspace_auth:read`, `org:workspace_auth:write`                                                         | `workspace-slug/directory-id` |
+| `interfere_private_key`              | A workspace API key with explicit scopes and optional expiry | `org:api_keys:read`, `org:api_keys:write`, plus every scope the key grants                                    | `workspace-slug/key-id`       |
+
+Import with `terraform import`, for example `terraform import interfere_workspace.team acme`. Replace `acme` with the workspace slug from your Interfere URL.
 
 ## Manage workspace settings
 
-Use `interfere_workspace` to manage an existing workspace's name and slug:
+`interfere_workspace` adopts an existing workspace. The first apply sets its name; changing `workspace_slug` later renames the workspace. Removing the resource stops Terraform management and leaves the workspace and its settings in place.
 
 ```hcl
 resource "interfere_workspace" "team" {
   workspace_slug = "acme"
   name           = "Acme engineering"
+
+  allow_member_workspace_creation = false
+  enabled_auth_methods            = ["enterprise_sso", "passkey", "email_code"]
+  impersonation_granted           = false
 }
 ```
 
-This resource adopts an existing workspace. It does not create one. Removing the resource from Terraform only removes it from state; it does not delete the workspace.
+Omit a security attribute to keep its current value.
 
-Grant the provider credential `org:workspace_basics:read` and `org:workspace_basics:write` for this resource.
+- `allow_member_workspace_creation` controls whether members can create more workspaces.
+- `impersonation_granted` turns Interfere support access on or off. `impersonation_expires_at` ends access at a Unix-millisecond time; without it, access does not expire.
+- `enabled_auth_methods` sets the allowed sign-in methods and must include `passkey` and `email_code`. The change applies through the identity provider, so a plan run immediately after apply can show the previous value once.
 
-```bash
-terraform import interfere_workspace.team acme
-```
+Prefer a workspace API key when you change the slug. A session token that carries the old slug needs to be refreshed afterward.
 
-## Create an app
+## Manage a service
+
+Interfere records a service when it first receives telemetry for it, so Terraform adopts services instead of creating them. Set `id` to the service UUID, which is the last segment of the data source's URL on the [Data page](/product/data). You can also list services with the `interfere_services` data source.
 
 ```hcl
-variable "workspace_slug" {
-  type = string
-}
+resource "interfere_service" "website" {
+  workspace_slug = "acme"
+  id             = "75000000-0000-4000-8000-000000000001"
+  type           = "website"
 
-variable "creation_id" {
-  type = string
-}
-
-resource "interfere_surface" "app" {
-  workspace_slug  = var.workspace_slug
-  idempotency_key = var.creation_id
-  name            = "Storefront"
-  type            = "react"
-}
-
-output "surface_slug" {
-  value = interfere_surface.app.slug
+  website_settings = {
+    anonymous_replay_policy = "on_error"
+    anonymous_user_tracking = false
+    environment_filtering   = true
+    plugins = {
+      replay = true
+      logs   = false
+    }
+  }
 }
 ```
 
-Supply values in `terraform.tfvars`:
+`type` is one of `unclassified`, `other`, `backend`, or `website`. `anonymous_replay_policy` is `always`, `on_error`, or `never`. The `plugins` object accepts `device`, `errors`, `logs`, `page_events`, `rage_click`, and `replay`.
 
-```hcl terraform.tfvars
-workspace_slug = "acme"
-creation_id    = "9e3c0d0e-3bf7-48ae-9271-6ea58e7b970d"
+Omitted settings keep their current values. Supplying `website_settings` replaces the whole object, so include every setting you want to keep. Changing `id` or `workspace_slug` replaces the resource. Destroying the resource only stops Terraform management; the service, its settings, and its telemetry remain.
+
+## Manage domains
+
+`interfere_tracking_domain` registers a lowercase tracking hostname. Point a DNS-only CNAME record from `name` to the computed `cname_target` through your DNS provider:
+
+```hcl
+resource "interfere_tracking_domain" "telemetry" {
+  workspace_slug = "acme"
+  name           = "telemetry.example.com"
+}
+
+output "tracking_cname_target" {
+  value = interfere_tracking_domain.telemetry.cname_target
+}
 ```
 
-Replace `acme` with your workspace slug and generate a nonzero UUID for this app. Keep that UUID stable across plans and retries; do not use `uuid()` to generate a different value on every run.
+Apply finishes while verification is still pending, so a DNS record can depend on the resource. `status` and `ssl_status` update on later plans. Destroying the resource removes the hostname registration and its managed TLS certificate.
 
-```bash
-terraform init
-terraform plan
-terraform apply
+`interfere_verified_domain` adds a workspace email domain, such as `example.com`, and controls how people with an address at that domain join the workspace:
+
+```hcl
+resource "interfere_verified_domain" "company" {
+  workspace_slug  = "acme"
+  name            = "example.com"
+  enrollment_mode = "manual_invitation"
+}
 ```
 
-The resource returns `id` and `slug`. App creation also issues default credentials. Manage SDK and build credentials on the app in Interfere. They are not stored in Terraform state.
+A workspace admin verifies the domain in Interfere; `verification_status` and `verified_at` update on the next plan. Create the domain with `manual_invitation`. After verification, you can switch `enrollment_mode` to `automatic_invitation` or `automatic_suggestion`. Domains managed by an enterprise SSO connection are rejected.
 
-## Update or replace an app
+For both resources, changing `name` or `workspace_slug` replaces the resource.
 
-| Field             | Behavior                                                                           |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `name`            | Updates the existing app. Use 1 to 48 characters.                                  |
-| `type`            | Requires replacement.                                                              |
-| `workspace_slug`  | Requires replacement.                                                              |
-| `idempotency_key` | Identifies the creation attempt. Use a new UUID for a replacement or new creation. |
+## Manage network rules
 
-Review a replacement plan before applying it. Deleting a resource from configuration causes Terraform to request deletion of the managed app.
+`interfere_network_rules` owns the complete list of networks allowed to reach the workspace dashboard and API. Each rule has a `label` and a `value`, which is a CIDR range in canonical form or an ASN:
 
-Supported framework values are `elysia`, `nest`, `nextjs`, `python`, and `react`.
+```hcl
+resource "interfere_network_rules" "workspace" {
+  workspace_slug = "acme"
 
-## Import an existing app
-
-Add a matching resource block, then import with the workspace and app slugs:
-
-```bash
-terraform import interfere_surface.app acme/storefront
+  rules = [
+    {
+      label = "Office"
+      value = "203.0.113.0/24"
+    },
+    {
+      label = "Terraform runner egress"
+      value = "198.51.100.7/32"
+    },
+    {
+      label = "Zero Trust egress"
+      value = "AS13335"
+    },
+  ]
+}
 ```
 
-The creation UUID cannot be recovered during import. Supply a new UUID in your configuration. The next apply records it without recreating the imported app.
+Each apply replaces every rule in the workspace, including rules added in the dashboard. The list holds up to 100 rules, and a non-empty list requires the Enterprise plan. See [Network access](/product/network-access) for how rules apply.
+
+<Warning>
+  Destroying this resource, or removing it from configuration, saves an empty list and removes every
+  network restriction. To stop managing the rules without clearing them, use a `removed` block with
+  `lifecycle {(destroy = false)}`.
+</Warning>
+
+Keep the Terraform runner's egress address in the list. The API rejects a save that would block the network the request comes from. If the runner's address later falls outside the list, an administrator on an allowed network must add it in the dashboard before Terraform can update the rules.
+
+## Map SCIM groups to roles
+
+Use one `interfere_scim_group_role_mappings` resource per SCIM directory. List each group's `scim_group_id` and `role` in precedence order; when a member belongs to several mapped groups, the first mapping wins.
+
+```hcl
+resource "interfere_scim_group_role_mappings" "okta" {
+  workspace_slug = "acme"
+  directory_id   = "scim_dir_2abc"
+  mappings = [
+    { scim_group_id = "00g1admins", role = "org:admin" },
+    { scim_group_id = "00g1engineering", role = "org:member" },
+  ]
+}
+```
+
+The resource owns every role mapping in the directory. Groups left out of `mappings` lose their role, and destroying the resource removes the role from every mapped group. The credential cannot grant a role above its creator's own. Groups must be provisioned by your identity provider before you map them. Creating the directory, its connection, and its SCIM token happens outside Terraform.
 
 ## Manage private API keys
 
-Use `interfere_private_key` for a workspace automation key or an app build key. Set `surface_slug` to scope a key to an app; omit it for a workspace key.
+`interfere_private_key` creates a workspace API key:
 
 ```hcl
-resource "interfere_private_key" "releases" {
+resource "interfere_private_key" "automation" {
   workspace_slug           = "acme"
-  surface_slug             = interfere_surface.app.slug
-  idempotency_key          = "c8a2c920-ff67-4ed0-a344-e3172279ae9d"
-  name                     = "Release uploads"
-  scopes                   = ["release:write"]
+  name                     = "Automation"
+  scopes                   = ["org:problems:read", "org:problems:write"]
   seconds_until_expiration = 2592000
 }
 ```
 
-For workspace keys, the provider credential needs `org:workspace_auth:read` and `org:workspace_auth:write`. For app keys, it needs `org:surfaces:read` and `org:surfaces:write`. The credential must also be allowed to grant the requested scopes.
+This key expires after 30 days. Omit `seconds_until_expiration` for no expiry. Changing the scopes or lifetime replaces the key. The provider generates a creation UUID automatically unless you set `idempotency_key`. Active key names are unique within a workspace, so use a different name when you set `create_before_destroy`.
 
-The example expires after 30 days. Omit `seconds_until_expiration` or set it to `null` for no expiry. Changing grants or lifetime replaces the key, so choose a fresh creation UUID for the replacement.
+<Warning>
+  The `secret` attribute is sensitive and **is stored in Terraform state**. Use a state backend with
+  access controls appropriate for credentials. Import restores metadata only and leaves `secret`
+  empty.
+</Warning>
 
-The resource's `secret` output is sensitive and **is stored in Terraform state**. Use a state backend with access controls appropriate for credentials. Import restores metadata only; it cannot recover the secret.
+When you import a key, match its scopes and lifetime in configuration so Terraform does not replace it.
 
-```bash
-terraform import interfere_private_key.releases acme/KEY_ID
+## Data sources
+
+| Data source                 | Returns                                                                            | Credential scope                |
+| --------------------------- | ---------------------------------------------------------------------------------- | ------------------------------- |
+| `interfere_workspace`       | Workspace identity, name, data residency, and security settings                    | `org:workspace_basics:read`     |
+| `interfere_service`         | One service and its website settings, by UUID                                      | `org:integration_settings:read` |
+| `interfere_services`        | Up to 500 services, ordered by namespace, name, and ID                             | `org:integration_settings:read` |
+| `interfere_tracking_domain` | A tracking hostname's identity, verification and TLS status, and `cname_target`    | `org:workspace_domains:read`    |
+| `interfere_integration`     | A connection's identity, provider, and status, looked up by `integration_provider` | `org:integration_settings:read` |
+
+```hcl
+data "interfere_services" "workspace" {
+  workspace_slug = "acme"
+}
 ```
+
+Data sources do not take ownership of the objects they read. A missing, ambiguous, or inaccessible result produces an error. When several connections match `interfere_integration`, set `integration_id`.
 
 ## Recover from an uncertain request
 
-The provider does not automatically retry API requests. After an uncertain create response, keep the original creation UUID and configuration when retrying.
+The provider makes up to three attempts for a creation request, reusing the same creation UUID and body. If creation still fails, or a network error leaves the result uncertain, the error message includes the creation UUID. Set `idempotency_key` to that value before applying again to recover the same operation.
 
-If Interfere explicitly reports that an app is deleted, the provider removes it from state. An empty response or an HTTP error preserves state and reports an error, because missing permissions can also prevent a read. Check credentials and workspace access before changing state manually.
+Permission failures, outages, and unexpected responses keep the resource in state and report an error, because missing permissions can look like a missing resource. Check the credential's scopes and workspace access before changing state manually.
+
+## Upgrade from 0.x
+
+Version 1.0 removes the resources for apps, which earlier versions called surfaces:
+
+- `interfere_surface`, `interfere_surface_repository`, and `interfere_surface_destination`
+- The `interfere_surface` and `interfere_surfaces` data sources
+- `interfere_public_key` and the `interfere_public_keys` data source
+- The `surface_slug` attribute of `interfere_private_key`
+
+Before upgrading, stop managing public keys with a `removed` block and `lifecycle { destroy = false }`; removing the resource from configuration revokes the key. After upgrading, replace each `interfere_surface` with an `interfere_service` that you adopt through an `import` block, and delete `surface_slug` from private keys. Follow the step-by-step instructions in the [provider changelog](https://github.com/interfere-inc/terraform-provider-interfere/blob/main/CHANGELOG.md).

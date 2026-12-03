@@ -349,18 +349,6 @@ img[src*="/icons/ui/"] {
   margin-inline-start: 0.625rem;
 }
 
-.screenshot-crop--surface-events {
-  aspect-ratio: 1364 / 415;
-}
-
-.screenshot-crop--surface-events img {
-  position: absolute;
-  max-width: none;
-  width: 150.146628%;
-  left: -50.146628%;
-  top: -11.566265%;
-}
-
 [data-component-name="mermaid-container"] [data-component-name="mermaid-controls-wrapper"] {
   position: relative;
   z-index: 1;

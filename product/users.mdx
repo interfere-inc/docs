@@ -4,7 +4,7 @@ description: "Find a customer’s activity, affected problems, and sessions."
 icon: "/icons/ui/users.svg"
 ---
 
-Open [Users](https://interfere.com/~/*/consumers) to find someone using your app. Their profile brings together user traits, recent activity, apps they have used, and active problems affecting them.
+Open [Users](https://interfere.com/~/*/users) to find someone using your application. Their profile brings together properties such as email, company, country, and identity source, plus their traits, sessions, and the problems affecting them.
 
 ## Find an affected user
 
@@ -14,8 +14,10 @@ If you are investigating a customer report, open a session from the profile and 
 
 ## Identify signed-in users
 
-Sessions start anonymously. Call `identity.set()` after your app loads the signed-in user to attach a stable user ID, name, email, and other traits. Follow [User tracking](/sdk/identity) for the React integration.
+Sessions start anonymously. Call `identity.set()` after your application loads the signed-in user to attach a stable user ID, name, email, and other traits. Each identify requires a `source` that names your auth provider. Follow [User tracking](/sdk/identity) for the setup.
 
 Use a stable internal ID for `identifier` so changes to someone's email do not change their identity.
 
-For account-wide impact, open the associated [company](/product/companies).
+Browser code can claim any identifier. To mark a user as verified, compute a `signature` on your server and pass it with the identify. See [Verify identities](/sdk/identity#verify-identities).
+
+Pass `company: { tier }` to set the tier of the user's company. For account-wide impact, open the associated [company](/product/companies).

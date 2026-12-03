@@ -1,55 +1,61 @@
 ---
 title: "API keys"
-description: "Create scoped credentials for workspace automation and builds."
+description: "Create scoped workspace keys for SDKs, builds, and automation."
 sidebarTitle: "API"
 icon: "/icons/ui/developer.svg"
 ---
 
-Interfere uses public app keys for telemetry and secret API keys for authenticated operations. Secret keys have explicit scopes and an expiration setting. Keep them in your secret manager or CI environment.
+Interfere authenticates SDKs, builds, and automation with workspace API keys. Each key has explicit scopes and an expiry setting, and Interfere shows its secret once, when you create it. Keep secrets in your secret manager or CI environment, and never put one in browser code.
 
-## App keys
+## Keys for SDKs and builds
 
-Open an app and copy its **Public key** from the sidebar. Use the public key in the SDK to capture telemetry. It is safe to include in browser code.
+SDK setup uses one workspace secret, supplied as `INTERFERE_API_KEY`, and a stable service name:
 
-Use the app's secret key with `release:write` to register releases and upload source maps. Interfere shows the secret key once, when you create the app; to issue a new one, run **Reroll INTERFERE_API_KEY** from the app's command menu. Set `INTERFERE_API_KEY` in the build environment for SDK plugins. The CLI uses `INTERFERE_SECRET_KEY` for secret key authentication.
+- Builds need `release:write`. The [Next.js](/sdk/next-js) and [Vite](/sdk/vite) build plugins use it to register the release, upload source maps, and bake a release token into the browser bundle.
+- Servers need `org:telemetry:write` to send telemetry.
+
+A single key can hold both scopes. The browser authenticates with the release token, never with the workspace secret.
+
+If you connect [Vercel](/integrations/vercel), Interfere creates a managed key with both scopes and sets `INTERFERE_API_KEY` in your linked Vercel projects.
 
 ## Workspace keys
 
-Use a workspace API key for unattended workspace operations, including Terraform. Its scopes determine which resources it can read or change.
+Use a workspace API key for unattended workspace operations, including [Terraform](/integrations/terraform). Its scopes determine which resources it can read or change.
 
-For interactive work, sign in through [MCP](/integrations/mcp) or the [CLI](/integrations/cli). OAuth uses your existing workspace permissions.
+For interactive work, sign in through [MCP](/integrations/mcp) or the [CLI](/integrations/cli). OAuth uses your existing workspace permissions and needs no key.
 
-For native OpenTelemetry ingestion, use a workspace key with **Send telemetry** (`org:telemetry:write`). See [OpenTelemetry ingestion](/sdk/otel-ingestion) for setup and exporter configuration.
+For native OpenTelemetry ingestion, use a workspace key with `org:telemetry:write`. See [OpenTelemetry ingestion](/sdk/otel-ingestion) for exporter configuration.
 
 ## Create a workspace key
 
-[Install the CLI](/integrations/cli#install-and-sign-in), then sign in through your browser:
+Open [Settings → Developer](https://interfere.com/~/*/settings/developer) and choose **Create API key**. Name the key, select its **Permissions**, and choose an **Expiry**. The **Telemetry** row's **Write** permission grants `org:telemetry:write`, and **Source maps** grants `release:write`. Copy the secret from the **New secret key** dialog before you close it.
+
+You can only grant permissions your account already has. **Source maps** appears only to people who can manage data sources.
+
+To create a key from a script, [install the CLI](/integrations/cli#install-and-sign-in) and sign in:
 
 ```bash
 interfere auth login --scheme oauth-production
 ```
 
-Use an Owner or Admin account with permission to manage workspace authentication. You can only grant permissions your account already has.
-
-Create a key for Terraform to manage apps, which the API and scopes call surfaces. Replace `acme` with the workspace slug from your Interfere URL, and replace the example UUID with a new UUID:
+Then create the key. This example creates a Terraform key that manages workspace settings. Replace `acme` with the workspace slug from your Interfere URL, and replace the example UUID with a new UUID:
 
 ```bash
 interfere keys private create \
   --workspace acme \
   --name Terraform \
   --idempotency-key 9e3c0d0e-3bf7-48ae-9271-6ea58e7b970d \
-  --scopes org:surfaces:read \
-  --scopes org:surfaces:write \
-  --scopes org:surfaces:delete \
+  --scopes org:workspace_basics:read \
+  --scopes org:workspace_basics:write \
   --seconds-until-expiration 2592000 \
   --format json
 ```
 
-The response contains `apiKey.id`, `apiKey.name`, and `apiKey.secret`. Save the ID for revocation and store the secret in your secret manager. Configure your CI environment to supply that secret as `INTERFERE_TOKEN` when it runs Terraform.
+The response contains `apiKey.id`, `apiKey.name`, and `apiKey.secret`. Save the ID for revocation and store the secret in your secret manager. For Terraform, have your CI environment supply the secret as `INTERFERE_TOKEN`.
 
-This key expires after 30 days. Set the lifetime to the number of seconds your automation needs. Keep the same UUID and arguments if you retry an uncertain creation request; use a new UUID for a different key.
+This key expires after 30 days. Set the lifetime to the number of seconds your automation needs, or `null` for no expiry. Keep the same UUID and arguments if you retry an uncertain creation request; use a new UUID for a different key.
 
-The example grants app management only. To manage workspace settings or issue additional keys, add the permissions listed for those [Terraform resources](/integrations/terraform). You can inspect all accepted fields with `interfere keys private create --schema`.
+The [Terraform page](/integrations/terraform#resources) lists the scopes each resource needs. Inspect all accepted fields with `interfere keys private create --schema`.
 
 ## Permission changes
 
@@ -57,12 +63,12 @@ A workspace key's access is limited to its explicit scopes and its creator's cur
 
 ## Revoke a key
 
-Create a replacement and update the automation that uses the old key. Then revoke the old key using its saved ID:
+Create a replacement and update the automation that uses the old key. Then open the key in **Settings → Developer** and choose **Delete key**, or revoke it with the CLI using its saved ID:
 
 ```bash
 interfere keys private delete --workspace acme --api-key-id KEY_ID
 ```
 
-Revocation prevents subsequent requests from using that credential.
+Anything using a deleted key stops working immediately.
 
-For app credentials, open the app. Public ingestion credentials and secret build credentials serve different purposes; copy the credential required by your SDK or tool.
+A key managed by the Vercel connection shows a **Managed** badge. Use **Roll key** on it instead of deleting it; see [Vercel](/integrations/vercel#environment-variables).

@@ -5,7 +5,7 @@ description: "Call the public Interfere API from JavaScript or TypeScript."
 
 `@interfere/javascript` is the typed client for the Interfere API. Use it to register releases, upload source maps, and build custom API workflows.
 
-To capture errors and sessions from an app, install its [framework SDK](/quickstart#install-the-sdk).
+To capture errors and sessions from your application, install its [framework SDK](/quickstart#install-the-sdk).
 
 ## Install
 
@@ -29,11 +29,11 @@ bun add @interfere/javascript
 
 </CodeGroup>
 
-The package supports ESM and CommonJS and includes TypeScript declarations. Use a runtime with native Fetch and FormData, such as Node.js 18 or later.
+The package supports ESM and CommonJS and includes TypeScript declarations. It needs a runtime with native Fetch and FormData. Node.js 24.x is the supported Node.js release line.
 
 ## Make a request
 
-Set `INTERFERE_API_KEY` to an app secret key with `release:write`, then run this from your server or build environment:
+Set `INTERFERE_API_KEY` to a workspace secret with `release:write`, then run this from your server or build environment. The `x-interfere-service` header names the service the request is for; add `x-interfere-service-namespace` if you use a namespace.
 
 ```ts
 import { InterfereClient } from "@interfere/javascript";
@@ -44,19 +44,20 @@ if (!token) throw new Error("Set INTERFERE_API_KEY");
 const client = new InterfereClient({
   baseUrl: "https://api.interfere.com",
   apiKey: { token },
+  headers: { "x-interfere-service": "storefront" },
 });
 
 const config = await client.releases.getReleasesConfig();
 console.log(config);
 ```
 
-The response identifies the release configuration associated with the credential. Keep secret keys out of browser bundles.
+The response identifies the workspace and service the request resolves to. Use the same service name as your telemetry, and keep workspace secrets out of browser bundles.
 
 ## Authentication options
 
-Use `apiKey: { token }` for bearer authentication or `apiKeyHeader: { apiKey }` to send a secret key through `x-api-key`.
+Use `apiKey: { token }` for bearer authentication or `apiKeyHeader: { apiKey }` to send a workspace secret through `x-api-key`.
 
-For an operation accepting a public ingestion key, use `publicKeyHeader: { apiKey }`. Check the operation's authentication requirements in the API reference. See [API keys](/integrations/api-keys) for the different credential types.
+Browser telemetry operations accept a release token through `releaseTokenHeader: { apiKey }`. Build plugins mint that token when they register a release. `publicKeyHeader` is a deprecated option for older public keys, which Interfere no longer issues. Check each operation's authentication requirements in the API reference, and see [API keys](/integrations/api-keys) for the credential types.
 
 ## Register releases and upload source maps
 

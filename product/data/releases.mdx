@@ -1,0 +1,74 @@
+---
+title: "Releases"
+description: "Review the code versions a data source has deployed and connect failures to a release."
+---
+
+A release identifies a version of a service's code. Use releases to check which version was deployed when a problem appeared, and to follow what happened after a fix.
+
+## Review a data source's releases
+
+Open a data source from [Data](https://interfere.com/~/*/data). Its sidebar shows the **Latest release**; select **View all** to open the releases list. Each row shows:
+
+| Column          | Shows                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------ |
+| **Release**     | The release status, such as **Building**, **Deployed** or **Failed**, and the commit title or version. |
+| **Environment** | Each environment the release reached. Select one to filter the list to it.                             |
+| **Created at**  | When the release was created.                                                                          |
+| **Deployed at** | When it was deployed, if known.                                                                        |
+| **Links**       | The commit in your repository and the deployment at your provider.                                     |
+
+Search by release, environment, commit or deployment, or select **Filter releases** to filter by **Status**, **Environment**, **Created at** or **Deployed at**. If no releases match, clear the search and filters before checking whether your build registers releases.
+
+## Understand environments and deployments
+
+An environment distinguishes traffic such as production and staging. A release identifies the code version; a deployment records when that code runs in an environment. Deploying the same commit again does not create a new code version.
+
+When checking a reported failure, compare its time and environment with the release's deployment time. A nearby deployment is context for the investigation, not proof that it caused the failure.
+
+<div className="diagram-scroll">
+
+```mermaid actions={true}
+---
+config:
+  fontFamily: BerkeleyMono, monospace
+  themeVariables:
+    fontSize: 12px
+  themeCSS: |
+    .label { font-family: BerkeleyMono, monospace; font-size: 12px; font-weight: 500; }
+    .diagram-node { display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; width: 240px; min-height: 40px; padding-inline-end: 8px; }
+    .diagram-icon { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 40px; height: 40px; flex: 0 0 40px; }
+    .diagram-icon img { display: block; width: 20px !important; height: 20px !important; margin: 0; }
+    .diagram-name { max-width: 160px; white-space: normal; text-align: start; line-height: 18px; }
+    .edgeLabel p { padding: 3px 7px; border: 1px solid transparent; }
+  flowchart:
+    curve: linear
+    wrappingWidth: 240
+    useMaxWidth: false
+    padding: 5
+    nodeSpacing: 48
+    rankSpacing: 72
+    diagramPadding: 24
+---
+flowchart TB
+  accTitle: Code version and deployment
+  accDescr: A commit identifies a release. The same release can be deployed to staging and production.
+  Commit["<span class='diagram-node'><span class='diagram-icon'><img src='/icons/ui/code.svg' width='20' height='20' alt='' /></span><span class='diagram-name'>Code commit</span></span>"] --> Release["<span class='diagram-node'><span class='diagram-icon'><img src='/icons/ui/rocket.svg' width='20' height='20' alt='' /></span><span class='diagram-name'>Release</span></span>"]
+  Release --> Staging["<span class='diagram-node'><span class='diagram-icon'><img src='/icons/ui/layers.svg' width='20' height='20' alt='' /></span><span class='diagram-name'>Staging deployment</span></span>"]
+  Release --> Production["<span class='diagram-node'><span class='diagram-icon'><img src='/icons/ui/layers.svg' width='20' height='20' alt='' /></span><span class='diagram-name'>Production deployment</span></span>"]
+```
+
+</div>
+
+## How releases are created
+
+Releases come from three places:
+
+- **SDK builds.** The Next.js and Vite build plugins register a release when `INTERFERE_API_KEY` is set in the build environment, upload its source maps, and bake the release token into the browser bundle. See [Releases and source maps](/sdk/releases).
+- **Deployment providers.** A data source linked to a [Vercel](/integrations/vercel) project or [Cloudflare Worker](/integrations/cloudflare-workers) through its **Destination** row gets a release for each deployment, with its build state.
+- **OpenTelemetry.** When a service reports its Git commit in `service.version`, `vcs.ref.head.revision` or `git.commit.sha`, Interfere attaches the release for that commit to its telemetry, and records one if the commit has none. See [Identify services and deployments](/sdk/otel-ingestion#identify-services-and-deployments).
+
+## Read original code in a stack trace
+
+Source maps connect compiled JavaScript in a stack trace to the original source files and lines. With the matching maps, a failure in a bundled file can point back to the TypeScript or application code your team maintains.
+
+Open a problem from [Inbox](/product/inbox) and inspect its [trace and stack frames](/product/problems#3-open-the-failing-trace). If frames still show compiled code, ask the person maintaining the build to check the source-map upload for that release. The [SDK release and source-map guide](/sdk/releases) covers framework plugins, upload failures, and custom build pipelines.

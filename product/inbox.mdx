@@ -18,13 +18,29 @@ The [Inbox](https://interfere.com/~/*) groups related occurrences into problems.
   </div>
 </Frame>
 
+## Board columns
+
+The board groups problems by where they stand:
+
+| Column          | Problems shown                                                                 |
+| --------------- | ------------------------------------------------------------------------------ |
+| Investigating   | Newly detected problems, investigations in progress, and failed investigations |
+| Needs attention | The investigation is waiting for your input                                    |
+| Active          | The problem needs a fix                                                        |
+| Ready to fix    | The investigation has proposed a fix for an open problem                       |
+| In recovery     | Interfere is watching whether the issue has stopped                            |
+| Resolved        | The issue has stopped recurring                                                |
+| Dismissed       | Your team decided not to act                                                   |
+
+**Resolved** and **Dismissed** are hidden by default. Choose the columns to show under **Display columns** in the display options.
+
 ## Find the problems to work on
 
-Start with an environment filter, such as **production**, then narrow by app, status, priority, or assignee. Use the problem ID filter to return to specific problems.
+Start with an **Environment** filter, such as **production**, then narrow by **Service**, **Priority**, **Assignee**, **Category**, **Impacted users**, **Occurrences**, or **Detected date**.
 
-For example, filter to your checkout app and production environment, then sort by affected users to review the problems with the widest impact first.
+For example, filter to your checkout service and the production environment, then sort by impacted users to review the problems with the widest impact first.
 
-Open **Display** to switch between board and list views and sort by priority, affected users, first detected, or last detected. You can also show or hide failed investigations.
+Switch between **Board** and **List** views. Open the display options to sort by priority, impacted users, first detected, or last detected, choose which columns and properties to show, and turn **Show failed investigations** on or off.
 
 Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd> to clear filters. On macOS, use <kbd>Option</kbd> for Alt.
 
@@ -40,16 +56,16 @@ Select a problem and press <kbd>A</kbd> to assign it or <kbd>P</kbd> to set its 
 | Escape             | Clear the selection            |
 | A                  | Assign the selection           |
 | P                  | Set priority                   |
-| S                  | Change your subscription       |
+| S                  | Subscribe or unsubscribe       |
 
 These shortcuts apply outside text fields.
 
 ## Open an investigation
 
-Open a problem to read its explanation and inspect the [supporting evidence](/product/problems). A **Failed** investigation needs review; it does not mean the issue is fixed.
+Open a problem to read its explanation and inspect the [supporting evidence](/product/problems). A failed investigation needs review; it does not mean the issue is fixed.
 
-Subscribe with <kbd>S</kbd> to follow comments and status changes. Choose how you receive those updates in [Notifications](/product/notifications).
+Subscribe with <kbd>S</kbd> to get notified when someone comments on the problem or when it becomes active again after recovering. Choose how you receive those updates in [Notifications](/product/notifications).
 
 ## Workspace activity
 
-Open [Activity](/product/activity) to follow new problems, regressions, recoveries, and other workspace events.
+Open [Activity](/product/activity) in the sidebar to read your notifications, such as new high-priority problems, assignments, and mentions.

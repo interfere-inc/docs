@@ -4,7 +4,7 @@ description: "Review the users and problems associated with a customer account."
 icon: "/icons/ui/building.svg"
 ---
 
-**Companies** groups your app's users by customer account. Open a company to review its properties, associated users, and active problems.
+**Companies** groups your application's users by customer account. Open a company to review its properties, such as domains and tier, and its **Problems**, **Users**, and **Sessions**.
 
 ## Investigate an account report
 
@@ -12,4 +12,12 @@ Find the account in **Companies**, then open **Problems** to see issues affectin
 
 Open **Users** to inspect an individual user's activity and sessions. This helps narrow an account-wide report to the people and actions involved.
 
-Interfere associates identified users with companies using their work email domain. Personal email providers do not create a company association. Include the user's email when [identifying users](/sdk/identity). A company represents a customer of your app; your [workspace](/product/settings) contains the team investigating those customers' problems.
+## Filter by tier
+
+A tier labels the kind of customer account, such as `Enterprise`. Filter the company list with the **Tier** filter, for example to review only your largest accounts, or with the **Problems** filter to find accounts affected by problems.
+
+Set a company's tier by passing `company: { tier }` when [identifying users](/sdk/identity). Interfere creates the tier the first time it sees it.
+
+## How users join a company
+
+Interfere associates identified users with companies using their work email domain. Personal email providers do not create a company association. Include the user's email when [identifying users](/sdk/identity). A company represents a customer of your application; your [workspace](/product/settings) contains the team investigating those customers' problems.

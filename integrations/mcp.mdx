@@ -13,9 +13,11 @@ The Interfere MCP server gives your agent access to problems, sessions, releases
 
 Both endpoints use Streamable HTTP and OAuth. Choose read-only when the agent only needs to investigate. The read-only endpoint rejects changes to workspace data.
 
+The server requests the OAuth scopes `interfere:access`, `user:org:read`, and `offline_access`. Requests still run with your existing workspace permissions.
+
 ## Connect with a plugin
 
-The [Claude Code and Cursor plugins](/integrations/plugins) configure the server and include an investigation skill. Use a plugin if you want both the connection and guidance for investigating problems.
+The [Claude Code, Codex, and Cursor plugins](/integrations/plugins) configure the server and include skills for setting up the SDK and investigating problems. Use a plugin if you want both the connection and that guidance.
 
 ## Connect directly
 
@@ -28,6 +30,17 @@ The [Claude Code and Cursor plugins](/integrations/plugins) configure the server
     ```
 
     Open `/mcp` in Claude Code and complete the Interfere sign-in flow. For a read-only connection, use the `/mcp/readonly` URL instead. See [Claude Code's MCP settings](https://code.claude.com/docs/en/mcp) for configuration scopes.
+
+  </Tab>
+  <Tab title="Codex">
+    Add the server from your terminal and sign in:
+
+    ```bash
+    codex mcp add interfere --url https://mcp.interfere.com/mcp
+    codex mcp login interfere
+    ```
+
+    For a read-only connection, use the `/mcp/readonly` URL instead.
 
   </Tab>
   <Tab title="Cursor">
@@ -55,9 +68,9 @@ Sign in through the client. You do not need to put a token in the configuration 
 
 ## Ask about your workspace
 
-Give the agent a problem link, app, or time range:
+Give the agent a problem link, service, or time range:
 
-- "Investigate errors from the last hour in the checkout app."
+- "Investigate errors from the last hour in the checkout service."
 - "Show the sessions affected by this problem and the release where it began."
 - "Compare the investigation's root cause with the supporting traces."
 

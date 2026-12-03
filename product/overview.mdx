@@ -3,7 +3,7 @@ title: "How Interfere works"
 description: "Understand what a problem contains and how your team investigates it."
 ---
 
-Interfere collects errors, traces, logs, and session replays from your apps and uses them to investigate problems. A problem brings the investigation and its supporting evidence into one place, alongside the users, companies, and releases involved.
+Interfere collects errors, traces, logs, and session replays from your services and uses them to investigate problems. A problem brings the investigation and its supporting evidence into one place, alongside the users, companies, and releases involved.
 
 <div className="diagram-scroll diagram-scroll--linear">
 
@@ -60,15 +60,15 @@ Start with the [Inbox](/product/inbox) to find problems that need attention. The
 
 [Users](/product/users) are the people using your monitored app. [Companies](/product/companies) represent customer accounts and group their users. Identifying users in your app gives your team a way to connect a reported failure to the customer's sessions and problems.
 
-An **app** is something you monitor, such as a storefront or its backend API. Each app has its own keys and releases. Your **workspace** holds your team's apps, integrations, members, and settings. Use environments to distinguish staging from production within an app.
+A **data source** is one service that sends telemetry to Interfere, such as a storefront or its backend API. The API, CLI and Terraform call it a **service**. Each data source has its own releases, and environments such as `staging` and `production` label where its code runs. Your **workspace** holds your team's data sources, integrations, members, and settings. See [Data](/product/data).
 
 ## Follow the fix
 
 Assign a problem to a teammate, set its priority, and add context in the timeline. After deploying a fix, inspect new occurrences and the releases they came from. Interfere follows recovery and resolution as it observes events; a resolved problem can reopen as a regression.
 
 <CardGroup cols={2}>
-  <Card title="Connect your first app" icon="/icons/ui/rocket.svg" href="/quickstart">
-    Set up an app, install its SDK, and verify incoming events.
+  <Card title="Add your first data source" icon="/icons/ui/rocket.svg" href="/quickstart">
+    Create a workspace, install the SDK, and verify incoming events.
   </Card>
   <Card title="Investigate a problem" icon="/icons/ui/bug.svg" href="/product/problems">
     Read the investigation and check the evidence behind it.
