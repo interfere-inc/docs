@@ -23,7 +23,7 @@ Next, **Connect your deployment provider**, such as [Vercel](/integrations/verce
 
 ## Choose a plan
 
-Under **Plans & Billing**, enter the access code you were given and select **Continue**. Only workspace billing admins can purchase; other members see a prompt to ask an admin.
+Under **Plans & Billing**, pick monthly or yearly billing and select **Choose** on a plan. Checkout asks for a card and starts your trial. Only workspace billing admins can purchase; other members see a prompt to ask an admin.
 
 ## Add your first data source
 
@@ -37,6 +37,18 @@ For a frontend, choose the repository and deployment the site uses, then answer 
 - **or add the code yourself** shows the snippets for Next.js or Vite. Add them on a branch named `interfere/setup` and open a pull request.
 
 The SDK reads a Workspace API key from `INTERFERE_API_KEY` in your build and server environments; create one under **Settings → Developer**. Merge the pull request and deploy it. [Create a data source](/product/data/create) walks through each step, including the OpenTelemetry setup for backends.
+
+### If Interfere opened a pull request for you
+
+When you approve Interfere setup, Interfere can open a draft pull request titled `feat: add Interfere` in your repository. Nothing changes in your app until you merge it. Add your API key first, then review and merge the pull request, then deploy. Many projects deploy as soon as a pull request merges, and a deploy without the key sends no data.
+
+The pull request description names the variable to set: `INTERFERE_API_KEY` for the Next.js and Vite SDKs, or `INTERFERE_TELEMETRY_KEY` for a service that sends [OpenTelemetry](/sdk/otel-ingestion).
+
+### Vercel and Cloudflare Workers
+
+On Vercel, link each project to a data source: open the data source on the [Data](https://interfere.com/~/*/data) page and select the project in the **Destination** row. Interfere then sets `INTERFERE_API_KEY` in the project's Production and Preview environments, so you don't create a key yourself. Connecting Vercel without linking a project sets no key. See [Vercel](/integrations/vercel).
+
+After you connect [Cloudflare Workers](/integrations/cloudflare-workers), each Worker appears as a data source and Interfere attaches its trace and log destinations. Data arrives once the Worker serves requests.
 
 ## Install the SDK
 
@@ -74,8 +86,27 @@ Deploy with an environment label such as `staging`, then open your application a
 
 The new data source appears on the [Data](https://interfere.com/~/*/data) page once it sends its first data. Its card shows **Receiving events** while telemetry arrives. Open it to see its charts, releases and open problems; see [Data](/product/data).
 
+## Not seeing data?
+
+Work through these checks in order:
+
+1. The key is set in the environment where your app runs, not only on your machine.
+2. The change is merged and deployed. An open pull request or an undeployed branch sends nothing.
+3. The app has had traffic since the deploy. Open it and trigger an action, or run the test capture in your SDK guide.
+4. On Vercel, the project is linked to a data source.
+5. On Cloudflare Workers, the Worker still has its Interfere destinations. Check the **Destinations** tab in [Cloudflare settings](https://interfere.com/~/*/settings/connections/cloudflare); `wrangler deploy` replaces destinations that are not in your Wrangler configuration.
+6. For OpenTelemetry, the exporter sends over HTTP, not gRPC. See [OpenTelemetry ingestion](/sdk/otel-ingestion).
+
+If data still doesn't arrive, open the **Help Center** in the app and start a new thread with your workspace URL.
+
+## Get problems in Slack
+
+Connecting Slack is only half the setup: Interfere posts problems to a channel only after you pick one. In [Slack settings](https://interfere.com/~/*/settings/connections/slack), on the **Configuration** tab, choose a channel in the **Problems** row. If your channel isn't listed, invite the Interfere bot to it first, then select **Send test**. See [Slack](/integrations/slack).
+
 ## Open your first investigation
 
 Open the [Inbox](/product/inbox) and open a detected problem. In **Timeline**, read the explanation. In **Findings**, open an occurrence and inspect its error and stack frames. For browser problems, open **Sessions** to replay the actions around the failure.
+
+A quiet inbox can be good news. Interfere opens a problem when something breaks for your users, not for every error. If the data source shows **Receiving events** and the Inbox is empty, nothing has broken yet.
 
 Follow [Investigations](/product/problems) for a worked example showing how to check the explanation against a trace, a release, and an affected session.
