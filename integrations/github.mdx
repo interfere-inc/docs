@@ -48,6 +48,12 @@ Interfere reads source files to detect services and frameworks, explain errors, 
 
 To include another repository, update the GitHub App's repository access in GitHub.
 
+## Allow source checkout by IP address
+
+If your GitHub organization or enterprise restricts access with an IP allow list, open **Authentication security** in GitHub settings and enable **Enable IP allow list configuration for installed GitHub Apps**. GitHub then imports the addresses registered on the Interfere GitHub App. This works for GitHub.com, GitHub Enterprise Cloud and GitHub Enterprise Server.
+
+If you manage entries yourself, add `76.164.206.0/24` for Interfere source checkout. See [Infrastructure](/product/infrastructure#public-ip-addresses) for Interfere's published network ranges.
+
 ## Sync GitHub teams
 
 Sync GitHub teams so problems can be assigned to a team. Open the **Configuration** tab in [GitHub settings](https://interfere.com/~/*/settings/connections/github) and turn on **Groups**. Groups need the Team or Enterprise plan.
