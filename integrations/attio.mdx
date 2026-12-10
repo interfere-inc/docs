@@ -1,0 +1,36 @@
+---
+title: "Attio"
+description: "Keep company tiers in Interfere in step with a field in your Attio workspace."
+icon: "/icons/tech/attio/currentcolor.svg"
+---
+
+Connect Attio to set the tier of each [company](/product/companies) from a field in your own Attio workspace. Interfere reads the field and keeps its tiers in step with it, so you never copy a tier into Interfere by hand.
+
+## Connect Attio
+
+You need to be an admin of your Attio workspace and of your Interfere workspace.
+
+1. In Interfere, open **Settings → Connections** and select **Attio**, or go straight to [interfere.com/integrations/attio/connect](https://interfere.com/integrations/attio/connect).
+2. Select **Connect** and sign in to Attio.
+3. Review the access Interfere asks for and select **Allow access**.
+
+Interfere asks only to read your Attio workspace: object configuration, to list the fields you can choose, and records, to read each company's domain and tier. It never creates, edits, or deletes anything in Attio.
+
+## Choose the tier field
+
+On the **Attio** tab, choose the object and the single select or status field that holds each company's tier, then save. The first sync runs within 15 minutes. To use a different field, return to the tab and choose it again.
+
+## What syncs
+
+- **Tiers.** Each active option of the field becomes a tier in Interfere. Renaming an option renames the tier, and archiving an option removes it from the sync. Tiers you created in Interfere yourself are never deleted.
+- **Company tiers.** Interfere matches each Attio company record to a company in Interfere by website domain and sets that company's tier to the record's value. Only changed values are written.
+- **Timing.** Interfere checks Attio every 15 minutes, so a tier changed in Attio appears in Interfere within one interval.
+
+<Note>
+  While a tier field is connected, Attio owns company tiers in that Interfere workspace. Tiers sent
+  from your own code through [identify](/sdk/identity) no longer overwrite them.
+</Note>
+
+## Disconnect
+
+Select **Disconnect** on the **Attio** tab, or uninstall the Interfere app in Attio. The sync stops and Interfere keeps the tiers it already holds. After you disconnect, your own code can set company tiers again.

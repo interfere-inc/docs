@@ -46,7 +46,8 @@
                 "integrations/vercel",
                 "integrations/cloudflare-workers",
                 "integrations/slack",
-                "integrations/linear"
+                "integrations/linear",
+                "integrations/attio"
               ],
               "expanded": false,
               "root": "integrations/overview"
