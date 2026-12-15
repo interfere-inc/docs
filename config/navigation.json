@@ -6,7 +6,21 @@
       "groups": [
         {
           "group": "Getting started",
-          "pages": ["index", "product/overview", "quickstart"]
+          "pages": [
+            "index",
+            "product/overview",
+            {
+              "group": "Quickstart",
+              "root": "quickstart",
+              "pages": [
+                "quickstart/problem-lifecycle",
+                "quickstart/tips-and-tricks",
+                "quickstart/advanced-mcp",
+                "quickstart/intelligence-loop"
+              ],
+              "expanded": false
+            }
+          ]
         },
         {
           "group": "Product",

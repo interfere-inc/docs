@@ -28,6 +28,8 @@ Run `bun run format`, `bun run lint`, `bun run typecheck`, `bun run validate`, a
 
 Mintlify is connected to `interfere-inc/docs`, branch `main`, with `docs.json` at the repository root. Updates to that branch trigger production deployments at `https://interfere.com/docs`. Check the deployment in Mintlify Activity after publishing. Preview deployments depend on workspace availability.
 
+This repository is public, and so are its branch names, commit messages, pull request titles and descriptions, and review comments. Keep them short and about the documentation change: which pages changed and what readers will now learn. Do not include customer names, emails, companies or workspace data; details from internal Slack, Linear, call notes or meetings; numbers, links, file paths or code from private repositories; unreleased features, roadmap or pricing plans; staff-only behaviour; security details; or secrets. When a change comes from internal context, describe the docs change, not where it came from.
+
 The API reference reads `https://api.interfere.com/openapi.json`. Keep the build validation enabled for OpenAPI so a broken specification fails the check. Scraped files under `sources/` are reference material, excluded through `.mintignore`.
 
 ## Visual explanations

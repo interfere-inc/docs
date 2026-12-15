@@ -1,0 +1,147 @@
+---
+title: "Advanced MCP usage"
+description: "Fix production problems, check your data sources, and investigate customer issues from your editor."
+---
+
+import { AgentChat } from "/components/Quickstart.tsx";
+
+Connect your coding agent to Interfere through MCP to work with production evidence alongside your code. Ask your agent to investigate customer issues, review root causes and proposed fixes, check data sources, or assess problems following a deployment. Your agent can also answer investigation questions, assign and merge problems, and use Interfere's findings to develop fixes through your team's standard workflows.
+
+Start with the two prompts below: fix a production problem and check your data sources.
+
+{/* Add the verified fix handoff illustration here, captioned: "Your agent retrieves the root cause, supporting evidence, and suggested fix from Interfere, giving it the context to help resolve the problem. It also includes a link so you can review the full investigation in Interfere." */}
+
+## Connect your agent
+
+The Interfere plugin adds the MCP connection and two skills: `investigate` for production problems and `setup` for adding the SDK. Your agent signs in as you, so it sees only what you can see.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude plugin marketplace add interfere-inc/plugins
+    claude plugin install interfere@interfere-plugin-marketplace
+    ```
+
+    Then open `/mcp`, connect your Interfere account and select your workspace.
+
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex plugin marketplace add https://github.com/interfere-inc/plugins.git
+    codex plugin add interfere@interfere-plugin-marketplace
+    ```
+
+    Restart Codex and sign in to Interfere when prompted.
+
+  </Tab>
+  <Tab title="Cursor">
+    Install the plugin from the [Interfere plugin repository](https://github.com/interfere-inc/plugins), reload Cursor, and connect the Interfere MCP server under **Customize**. See [AI Agents](/integrations/plugins#cursor).
+  </Tab>
+  <Tab title="Other agents">
+    Any agent that supports remote MCP servers with OAuth can connect to `https://mcp.interfere.com/mcp`. See [MCP](/integrations/mcp).
+  </Tab>
+</Tabs>
+
+<Check>
+  To check the connection, ask: "Which Interfere workspace am I connected to? List its open problems
+  with links, if any."
+</Check>
+
+## Start with these two prompts
+
+Use your own problem IDs, service names, and dates. Prompts that update Interfere, such as merging problems, require the full MCP connection rather than the read-only connection.
+
+### Fix a production problem
+
+```text wrap
+Read PRB-187 in Interfere, including its root cause, supporting evidence, and suggested fix. Use that context and this repository to resolve the problem through our team's standard development, review, merge, and deployment workflows.
+```
+
+To hand off a specific problem, select **Copy prompt** in Interfere and paste it into your coding agent. The prompt gives your agent the investigation context and instructions it needs to resolve the problem using Interfere's MCP.
+
+### Check your data sources
+
+```text wrap
+Audit our Interfere data sources for the last 24 hours. Show which services are sending data and identify any missing connections or data sources. Compare the connected services with this repository and recommend the setup steps needed to fill any gaps. Distinguish confirmed gaps from anything you cannot verify.
+```
+
+Use this to check that Interfere has the production context it needs. For example, your website may be connected while the backend service handling logins is missing.
+
+## More ways to use Interfere through MCP
+
+### Investigate a customer-reported issue
+
+```text wrap
+dana@example.com says they can't join their team. Find their relevant session in Interfere, explain which problem they encountered and who else at their company was affected, then draft a two-line reply I can send. Link to the supporting evidence.
+```
+
+Interfere brings together the user's profile, recorded sessions, and related problems so you can respond with evidence. This works for users your app [identifies](/product/users#identify-signed-in-users).
+
+### Unblock an investigation
+
+```text wrap
+Show me the problems in Needs Attention and the questions Interfere needs our team to answer. Draft answers supported by this repository and show me before submitting them. List any requests that need additional access or input from our team.
+```
+
+Your agent brings together investigation questions and the repository context needed to answer them. Review and submit the answers so Interfere can continue investigating. If a request asks for another data source, connect it in the app.
+
+### Review production issues before a refactor
+
+```text wrap
+I'm about to refactor app/invitations/. Which open problems trace back to code in this folder? What failed here before, and how was it fixed? Link to the supporting investigations.
+```
+
+Use previous investigations to understand known failure cases before changing the code.
+
+### Review a deployment
+
+```text wrap
+We just deployed the web service. Which problems first appeared or recurred after the deployment, and which changes could explain them? Is the fix for PRB-187 included? Link to the supporting evidence.
+```
+
+Compare releases, commits, and problem occurrences to investigate issues soon after a deployment.
+
+### Investigate a slowdown
+
+```text wrap
+PRB-214 reports slow uploads. Find the longest-running span in its latest trace and compare its duration with recent timings for the same operation and service. Is it taking longer than usual? Show the time range used.
+```
+
+Compare trace timings to identify which part of the upload process is slowing down.
+
+### Prepare a weekly review
+
+```text wrap
+Summarize last week in Interfere: high-priority problems, investigations in Needs Attention, problems that recovered, and affected Enterprise customers. Give one line per item with links.
+```
+
+Use this summary to agree on follow-up actions without reviewing each problem separately. Connect your Slack MCP as well and your agent can post the summary for you.
+
+<AgentChat />
+
+### Review and update related problems
+
+```text wrap
+PRB-201 and PRB-198 look like the same bug. Show me their evidence side by side, and merge them once I confirm. Then assign PRB-187 to me and record the cause we confirmed: invites store the team slug, which changes when a team is renamed.
+```
+
+Compare the evidence before combining problems. Record confirmed findings so your team and coding agents can use them in subsequent work.
+
+## Get answers you can verify
+
+- Specify the service and time range.
+- Ask for links to the problems, sessions, and traces behind the answer.
+- Ask the agent to distinguish observed evidence, inferred explanations, and missing information.
+
+## Connect additional investigation sources
+
+Interfere's own investigations can use MCP servers too. Connect services such as Vercel, Supabase or Stripe in [Settings → MCP servers](https://interfere.com/~/*/settings/mcp) so investigations can use their logs and records as evidence.
+
+<Card
+  title="Next: the intelligence loop"
+  icon="arrow-right"
+  horizontal
+  href="/quickstart/intelligence-loop"
+>
+  See how Interfere uses production evidence and your team's feedback to improve investigations.
+</Card>
