@@ -1,0 +1,195 @@
+---
+title: "Problem lifecycle"
+description: "Understand each problem status, how Interfere tracks progress, and when your team needs to act."
+---
+
+import {
+  Keys,
+  LifecycleBoard,
+  ProblemAnatomy,
+  ReplayView,
+  Status,
+  TraceView,
+} from "/components/Quickstart.tsx";
+
+Your Inbox shows the production problems Interfere detects. Interfere investigates each problem and updates its status as the investigation progresses and recovery is observed. Use each problem's status to see which problems are ready to fix, which need additional context or data sources from your team, and which Interfere is monitoring for recurrence after a fix is deployed.
+
+<LifecycleBoard caption="Problem cards show priority, affected users, and affected customer tiers, helping you assess importance before opening an investigation." />
+
+These buttons open your own workspace in a new tab:
+
+<Columns cols={3}>
+  <Card
+    title="All open problems"
+    icon="layout-dashboard"
+    href="https://interfere.com/~/*/inbox"
+    cta="Open your Inbox"
+  >
+    Review open problems in your workspace.
+  </Card>
+  <Card
+    title="Investigations awaiting input"
+    icon="circle-alert"
+    href="https://interfere.com/~/*/inbox?columns=NEEDS_ATTENTION"
+    cta="Open Needs Attention"
+  >
+    Review questions and access requests that need your team's input.
+  </Card>
+  <Card
+    title="Your problem queue"
+    icon="user-round"
+    href="https://interfere.com/~/*/inbox?assignee=me&view=list"
+    cta="Open your assigned problems"
+  >
+    Review problems assigned to you.
+  </Card>
+</Columns>
+
+## What each column means
+
+| Status                              | What it means                                                                                                        | What you do                                                                                                                                        | Example                                                                                                                                                                                    |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <Status status="investigating" />   | Interfere is investigating a detected production problem.                                                            | No action is required while the investigation is running.                                                                                          | A user can't log into your platform. Interfere is investigating why.                                                                                                                       |
+| <Status status="needs-attention" /> | Interfere needs additional information or access to continue.                                                        | Review the request and provide the information or connection needed.                                                                               | Connect a missing log source so Interfere can investigate the backend service.                                                                                                             |
+| <Status status="active" />          | The investigation has concluded, the root cause has been identified, but Interfere cannot confidently propose a fix. | Review the investigation and assign the problem to a teammate.                                                                                     | A user can't upload a large document because the server exceeds its processing-time limit. Interfere identifies the cause but cannot confidently propose the code change needed to fix it. |
+| <Status status="ready-to-fix" />    | Interfere has proposed a code change.                                                                                | Review the suggested fix and use **Copy prompt** to hand it to your coding agent.                                                                  | Interfere suggests looking up a team by its ID instead of its name.                                                                                                                        |
+| <Status status="in-recovery" />     | A fix has been deployed and Interfere is monitoring the problem in production.                                       | No action needed. Interfere will automatically mark the problem **Resolved** once recovery is confirmed, or reinvestigate if the problem persists. | The invite-link fix is deployed and Interfere is checking for further occurrences.                                                                                                         |
+| <Status status="resolved" />        | Interfere has observed recovery in production.                                                                       | No further action is required unless the problem reopens.                                                                                          | Interfere has observed recovery after the invite-link fix.                                                                                                                                 |
+
+Statuses help you focus your time where your team can move a problem forward: provide missing context in **Needs Attention**, review and action proposed changes in **Ready to fix**, and assign work in **Active**. Interfere tracks investigation progress and recovery so you can follow the outcome.
+
+## How a problem progresses
+
+<Steps>
+  <Step title="Interfere detects a production problem">
+    Interfere opens an investigation without waiting for a user report. Related occurrences are
+    grouped into the same problem, and expected errors are filtered out.
+  </Step>
+  <Step title="Provide additional context when requested">
+    If Interfere needs repository access, source maps, or information about your system, the problem
+    moves to **Needs Attention**. Review the request on the problem's timeline and provide the
+    missing context so the investigation can continue.
+  </Step>
+  <Step title="Review the investigation and next steps">
+    When an investigation concludes with an identified root cause but Interfere cannot confidently
+    propose a fix, the problem moves to **Active**. You can review the investigation and supporting
+    evidence to plan the next steps. When Interfere proposes a code change, the problem moves to
+    **Ready to fix**, where you can review the suggestion and hand it to your [coding
+    agent](/quickstart/advanced-mcp#fix-a-production-problem).
+  </Step>
+  <Step title="Deploy the fix">
+    Select **Copy prompt** and paste it into your coding agent. The prompt gives your agent the
+    investigation context and instructions it needs to resolve the problem using Interfere's MCP.
+
+    The prompt also instructs your agent to include the problem URL in its pull request. After the
+    fix is deployed, Interfere uses the [GitHub connection](/integrations/github) and [release
+    information](/sdk/releases) to link the deployment to the problem and move it to **In
+    Recovery**.
+
+  </Step>
+  <Step title="Interfere monitors recovery">
+    Interfere marks the problem **Resolved** when production evidence indicates recovery. If the
+    problem recurs, Interfere reopens it and investigates the recurrence, using available release
+    information to assess whether a deployment is related.
+  </Step>
+</Steps>
+
+## Reviewing a problem
+
+Open a problem to review the issue and who is affected. The side panel shows **Priority**, **Companies**, and **Affected users**.
+
+**Activity** contains the investigation, including its findings, supporting evidence under **Technical details**, questions for your team, and any suggested fix or prompt for your coding agent.
+
+**Sessions** lets you review recorded user sessions. **Findings** provides trace evidence for recorded occurrences.
+
+<Tabs>
+  <Tab title="Activity">
+    <ProblemAnatomy caption="Activity shows the investigation's progress, evidence, and any suggested fix." />
+  </Tab>
+  <Tab title="Sessions">
+    <ReplayView caption="Sessions lists the users the problem affected. Open one to replay what they did." />
+  </Tab>
+  <Tab title="Findings">
+    <TraceView caption="Findings lists the failing occurrences. Open one to see its trace, with the failing spans in red." />
+  </Tab>
+</Tabs>
+
+## See what needs action on Overview
+
+**Overview** is the first page you see when you open Interfere. It shows the problems that need your team's input or are ready to fix, along with your team's recent progress.
+
+- The greeting at the top shows how many problems need your attention and how many are ready to fix. Select either count to open the Inbox board.
+- **Your next move** shows the problem in **Needs Attention** and the problem in **Ready to fix** that affect the most users. Select **Answer** to respond to Interfere's request, or **Open fix** to review the suggested fix.
+- **Session highlights** lists sessions from users affected by the first problem in **Your next move**. Open one to replay what the user did.
+- **This week** shows the problems solved, the users affected by those problems, and the open high-priority problems.
+- **In Recovery** shows problems Interfere is monitoring after a fix is deployed. **Problems found** and **Problems solved** chart activity over the last 7, 30, or 90 days.
+
+While workspace setup is incomplete, a checklist at the top of Overview shows the remaining steps. Press <Keys keys="G O" /> to return to Overview from anywhere.
+
+<Card
+  title="Your Overview"
+  icon="layout-grid"
+  horizontal
+  href="https://interfere.com/~/*"
+  cta="Open Overview"
+>
+  Review what needs action in your workspace.
+</Card>
+
+## Receive updates when action is needed
+
+In [Alerts](https://interfere.com/~/*/settings/alerts), enable **Attention required** and **Problem reopened** to receive updates when an investigation needs your input or a problem recurs. For Slack updates, [connect Slack](/integrations/slack) and select an alerts channel. Interfere can post problems and recovery updates to that channel.
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Can I move a card myself?">
+    No. Interfere updates problem statuses based on the investigation and production evidence.
+    Merging a pull request alone does not mark a problem **Resolved**.
+  </Accordion>
+  <Accordion title="Why is a problem Active and not Ready to fix?">
+    The investigation has concluded and the root cause has been identified, but Interfere cannot
+    confidently propose a fix. Review the investigation, then use **Continue with your coding
+    agent** to copy the prompt into your agent. The prompt provides the context and instructions to
+    continue working on a fix using Interfere's MCP.
+  </Accordion>
+  <Accordion title="I deployed a fix. Why is the problem still Active?">
+    Check that the pull request includes the Interfere problem URL, that the merged change was
+    deployed to the affected service, and that Interfere receives the service's [release
+    information](/sdk/releases).
+
+    Interfere may also still be detecting the problem after deployment. Review the latest
+    occurrences and investigation updates to understand whether the issue is continuing.
+
+  </Accordion>
+  <Accordion title="What if a problem is incorrect?">
+    Choose **Mark as incorrect** from the problem's menu to remove it from the board and keep it
+    closed. Select **Restore** to undo the action.
+  </Accordion>
+  <Accordion title="Will Interfere change my code on its own?">
+    No. Interfere investigates the problem and may propose a code change using the repository
+    context available. Work with your [coding agent](/quickstart/advanced-mcp#fix-a-production-problem) to develop the fix, then
+    review, merge, and deploy it through your team's standard workflows.
+  </Accordion>
+  <Accordion title="What does a replay show, and why do some problems have none?">
+    A replay shows a recorded user session. Passwords are masked by default, and you can [configure
+    additional masking](/sdk/replay-privacy) in the browser before data is sent. Backend issues,
+    such as a failed background job, may have no browser session. Review **Findings** for any
+    available trace evidence.
+  </Accordion>
+  <Accordion title="When does a problem use credits?">
+    Credits are charged only when Interfere identifies the root cause. Investigations that do not
+    identify a root cause do not use credits. Check the problem's **Credits** row for its credit
+    status.
+  </Accordion>
+</AccordionGroup>
+
+<Card
+  title="Next: tips and tricks"
+  icon="arrow-right"
+  horizontal
+  href="/quickstart/tips-and-tricks"
+>
+  Use priority, filters, and shortcuts to quickly find and act on the problems that matter to your
+  team.
+</Card>

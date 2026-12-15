@@ -1,0 +1,176 @@
+---
+title: "Tips and tricks"
+description: "Use priority ratings, filters, shortcuts, and saved views to quickly find and act on the problems that matter most to your team."
+---
+
+import { CommandMenu, InboxMenus, Keys, ListView, ShortcutGrid } from "/components/Quickstart.tsx";
+
+Use <Keys keys="⌘ K" /> to search Interfere, navigate the product, and run actions. Filter the Inbox to the problems most important to your team, and share a replay at the exact moment an issue occurred. These tools help you review problems and take action more quickly.
+
+## How priority works
+
+Interfere considers a range of factors when assigning each problem a **High**, **Medium**, or **Low** priority, helping your team identify which problems are most important.
+
+When assessing a problem's importance, consider:
+
+- **Technical severity:** How seriously does it disrupt functionality, from a minor inconvenience to a blocked workflow or data loss?
+- **Blast radius:** How broadly does it affect your product, including the services, features, and workflows involved?
+- **Affected users:** How many users are affected, and what proportion of your user base do they represent?
+- **Account significance:** How commercially important are the affected accounts, considering their customer tier and value to your business?
+
+For example, a checkout failure affecting a small number of customers may need attention before a frequent error that does not interrupt a customer workflow.
+
+## Find what matters first
+
+The Inbox sorts by priority by default. Use the filter menu to focus your review:
+
+<InboxMenus caption="The filter menu and display options can be found at the top right of the Inbox." />
+
+- **Filter** by environment and priority to focus on the production problems most important to your team.
+- **Sort by** impacted users to see which problems affect the most people, or by detection date to find newly detected problems.
+- Use **Tiers affected** to see which customer tiers are affected. Connect your CRM or customer success platform under **Settings → Connections** to sync customer tiers and see which account segments each problem affects.
+
+Switch to **List** to compare problems in a compact view, with one problem per row.
+
+<ListView caption="List view, grouped by status." />
+
+## Search Interfere and run actions with ⌘ K
+
+<CommandMenu caption="When viewing a problem, the command menu puts actions for that problem first." />
+
+Press <Keys keys="⌘ K" /> to open Interfere's search and command menu. Search, navigate the product, or run an action. To find a problem, enter its ID, such as `PRB-187` or `187`, or a few words from its title.
+
+## Ten shortcuts worth learning
+
+<ShortcutGrid
+  items={[
+    {
+      keys: "G O",
+      title: "Overview",
+      detail: "Press G, then O to open Overview.",
+    },
+    {
+      keys: "G H",
+      title: "Inbox",
+      detail: "Press G, then H to open the Inbox.",
+    },
+    {
+      keys: "G U",
+      title: "Users",
+      detail: "Press G, then U to open Users. Use G, then C for Companies, or G, then F for Data.",
+    },
+    {
+      keys: "⌘ ⇧ C",
+      title: "Copy a link",
+      detail: "Copy the current view, including its filters, sort order, and replay position.",
+    },
+    {
+      keys: "J K",
+      title: "Next and previous problem",
+      detail: "Move between open problems.",
+    },
+    {
+      keys: "A",
+      title: "Assign",
+      detail: "Assign the current problem or all selected problems.",
+    },
+    {
+      keys: "S",
+      title: "Subscribe",
+      detail: "Receive updates about comments and reopened problems.",
+    },
+    { keys: "C", title: "Comments", detail: "Type @ to mention a teammate." },
+    {
+      keys: "E",
+      title: "Next error in a trace",
+      detail: "Press Shift E to return to the previous error.",
+    },
+    {
+      keys: "Space",
+      title: "Play or pause a replay",
+      detail: "Use the arrow keys to move forward or back by 10 seconds.",
+    },
+  ]}
+/>
+
+On Windows, use <Keys keys="Ctrl" /> wherever you see <Keys keys="⌘" />.
+
+## Save and share filtered views
+
+The URL preserves your filters, sort order, and view, so you can return to the same selection or share it with a teammate. The links below open filtered views in your own workspace:
+
+<Columns cols={3}>
+  <Card
+    title="Ready to fix"
+    icon="wrench"
+    href="https://interfere.com/~/*/inbox?columns=READY_TO_FIX"
+    cta="Open"
+  >
+    Review and action suggested code changes with your coding agent.
+  </Card>
+  <Card
+    title="In Recovery"
+    icon="activity"
+    href="https://interfere.com/~/*/inbox?columns=IN_RECOVERY"
+    cta="Open"
+  >
+    See problems Interfere is monitoring after deployment. No action is needed from your team.
+  </Card>
+  <Card
+    title="High-priority production problems"
+    icon="flame"
+    href="https://interfere.com/~/*/inbox?priority=HIGH&environment=production"
+    cta="Open"
+  >
+    Find the production problems most important to address.
+  </Card>
+</Columns>
+
+To share several problems, select them and choose **Copy links as Markdown list** from the command menu.
+
+## Assign and update multiple problems
+
+Shift-click to select a range of cards, or press <Keys keys="⌘ A" /> to select all filtered problems. Press <Keys keys="A" /> to assign the selected problems. You can also right-click a card to assign it, change its category, or copy its link without opening it.
+
+## Beyond the Inbox
+
+- **Replays:** turn on **Skip inactivity** to move through a session faster, and filter events to errors or rage clicks to focus your review.
+- **Product and support:** use the problem descriptions to understand customer impact. Open an identified user in **Users** to review their experience, or filter **Companies** by **Tier** to review problems affecting a customer segment.
+- **Users:** use **Most affected users** to see which users encounter the most problems, and **Problem-free users** to see how many have no recorded problems.
+- **Digest:** receive a summary of new and reopened problems so you can review activity without checking the Inbox throughout the day. Configure your digest in [Alerts](https://interfere.com/~/*/settings/alerts).
+- **Slack:** select **Assign to me** on a problem message to take ownership.
+- **Desktop app:** [download Interfere](https://interfere.com/download) for native notifications and links that open in the app.
+
+<Accordion title="Keyboard shortcut reference">
+
+| Shortcut                       | Action                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| ⌘ K / Ctrl K                   | Command menu                                                              |
+| G then O, H, U, C, F           | Overview, Inbox, Users, Companies, Data                                   |
+| G then P, W, A, I, T, E, B     | Profile, Workspace, Alerts, Connections, Team, Security, Billing settings |
+| G then S                       | Help Center                                                               |
+| [                              | Collapse or expand the sidebar                                            |
+| Esc                            | Back from a problem, user or company to its list                          |
+| ⌘ Shift C / Ctrl Shift C       | Copy a link to the current page                                           |
+| Alt Shift F                    | Clear Inbox filters                                                       |
+| Arrow keys, Shift + arrow keys | Move through or extend the Inbox selection                                |
+| ⌘ A / Ctrl A                   | Select all filtered problems                                              |
+| A, S                           | Assign, subscribe                                                         |
+| J / K                          | Next or previous open problem                                             |
+| Shift C                        | Change category                                                           |
+| C                              | Open comments                                                             |
+| E / Shift E                    | Next or previous error in a trace                                         |
+| D                              | Show or hide trace details                                                |
+| Space, ← / →                   | Play or pause a replay, jump 10 seconds                                   |
+| ⌘ [ / ⌘ ]                      | Back and forward in the desktop app                                       |
+
+</Accordion>
+
+<Card
+  title="Next: advanced MCP usage"
+  icon="arrow-right"
+  horizontal
+  href="/quickstart/advanced-mcp"
+>
+  Use production evidence from Interfere in your coding agent.
+</Card>

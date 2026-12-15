@@ -1,0 +1,117 @@
+---
+title: "Intelligence loop"
+description: "Understand the evidence behind Interfere's investigations and how your team can help improve them."
+---
+
+import { ReportMissed, SignalLoop } from "/components/Quickstart.tsx";
+
+Interfere gets better at solving your production problems as it builds a deeper understanding of your application. Context from your environment, what Interfere learns from solving problems, and your team's feedback all contribute to that understanding. These are some of the inputs to Interfere's intelligence loop, where each investigation helps inform the next. This guide shows how your team can add context to that loop.
+
+<SignalLoop
+  inputsLabel="Some of its inputs"
+  signals={[
+    { label: "Your environment", detail: "telemetry, code, releases, tools" },
+    { label: "Solving problems", detail: "what each investigation finds" },
+    { label: "Fixes and regressions", detail: "what changes after a deploy" },
+    { label: "Your team's feedback", detail: "answers, ratings, reports", tone: "brand" },
+  ]}
+  center="Interfere's growing understanding of your application"
+  stages={[
+    { label: "Investigate" },
+    { label: "Act on findings" },
+    { label: "Observe outcomes" },
+    { label: "Add context", tone: "brand" },
+    { label: "Inform the next investigation" },
+  ]}
+  caption="Interfere combines production evidence with your team's context. Reports and ratings also go directly to the team building Interfere."
+/>
+
+## What Interfere sees
+
+| Signal                   | Where it comes from                                                                                       | What it adds                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| **Errors, logs, traces** | The Interfere SDK or [OpenTelemetry](/sdk/otel-ingestion)                                                 | Where it failed, and the request that led there     |
+| **Session replays**      | The SDK on your website                                                                                   | What the user saw and did before the failure        |
+| **Releases and commits** | [Release information](/sdk/releases) and [GitHub](/integrations/github)                                   | The release each occurrence came from               |
+| **Your code**            | [GitHub](/integrations/github)                                                                            | The code behind the failure, and a suggested fix    |
+| **Deploys and runtime**  | [Vercel](/integrations/vercel) and [Cloudflare Workers](/integrations/cloudflare-workers)                 | Deployments, and the platform's own traces and logs |
+| **Customers**            | Users your app [identifies](/sdk/identity), and tiers from [Attio](/integrations/attio), HubSpot or Pylon | Who it affected, and which accounts                 |
+| **Connected tools**      | [MCP servers](https://interfere.com/~/*/settings/mcp) such as Vercel, Supabase or Stripe                  | Logs and records from outside your app              |
+| **Your team**            | Answers, ratings, reports and edits                                                                       | What the signals can't show                         |
+
+Each investigation can only use the sources you have connected. See what's connected in [Data](https://interfere.com/~/*/data).
+
+## Is Interfere missing a problem?
+
+If a problem hasn't appeared in your Inbox, check whether the affected service is connected and sending data. You can ask your coding agent to check this using Interfere's MCP; see [Check your data sources](/quickstart/advanced-mcp#check-your-data-sources) for setup instructions and an example prompt. You can also report the problem directly to the Interfere team using the steps below, adding context that can help us understand the gap and improve detection.
+
+### Report a problem from the Inbox
+
+<ReportMissed caption="The bug icon at the top of the Inbox opens the report." />
+
+<Steps>
+  <Step title="Open the report">
+    Select the bug icon, **Report a missed problem**, at the top of the Inbox.
+  </Step>
+  <Step title="Describe the issue">
+    Enter a title under **What did we miss?**, then describe what happened, when it started and who
+    was affected.
+  </Step>
+  <Step title="Add evidence and send">
+    Attach relevant screenshots or logs if you have them, then submit the report. The Interfere team
+    uses this context to understand what was missed and improve how Interfere detects similar
+    problems in the future. We'll follow up by email. The report itself does not create a problem in
+    your Inbox.
+  </Step>
+</Steps>
+
+<Tip>
+  Include the affected feature, when the issue started and how you discovered it. For example:
+  "Exports from the Reports page have downloaded empty since the 9:00 release. Two customers emailed
+  support." This gives the Interfere team a specific issue to investigate.
+</Tip>
+
+### Report a problem from your coding agent
+
+Your agent can submit a report through the [Interfere MCP](/quickstart/advanced-mcp) without leaving your editor:
+
+```text wrap
+CSV exports have downloaded empty since this morning's release. Report it to Interfere as a missed problem, including the symptoms, timing and evidence we found.
+```
+
+To report missed problems automatically, add this instruction to your agent's `CLAUDE.md` or `AGENTS.md` file:
+
+```text wrap
+When you fix a production bug, check whether it has a corresponding problem in Interfere. If it does not, report it to Interfere as a missed problem: what happened, when it occurred, the evidence and how you fixed it.
+```
+
+## Share feedback on an investigation
+
+Open a problem and select **Share feedback**, the thumbs-up icon in the header. Tell the Interfere team whether the diagnosis was correct and whether you had enough evidence to act. All questions are optional.
+
+| Question                                                  | Answers                               |
+| --------------------------------------------------------- | ------------------------------------- |
+| **Would a fix based on this diagnosis work?**             | Correct, Partial, Wrong, Unverifiable |
+| **Could you act on this without going back to the data?** | Yes, No                               |
+| **What was wrong? What evidence was missing?**            | Your own words                        |
+
+Share feedback on useful investigations as well as incorrect ones. When your coding agent fixes a problem using **Copy prompt**, it prepares a rating for you to review. If you confirmed a different root cause, ask your agent to record it in Interfere.
+
+## Keep problem ownership up to date
+
+With **Problem routing** enabled, reassigning a problem helps Interfere route similar problems to the appropriate teammate.
+
+<Card
+  title="Turn on Problem routing"
+  icon="route"
+  horizontal
+  href="https://interfere.com/~/*/settings/workspace"
+  cta="Open Workspace settings"
+>
+  Help Interfere assign new problems to the appropriate teammate.
+</Card>
+
+## Keep the Inbox useful
+
+- Rename a problem so your team can recognize it easily.
+- Use **Mark as incorrect** when a problem does not represent a genuine issue.
