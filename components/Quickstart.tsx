@@ -505,14 +505,16 @@ export function Flow({
   nodes,
   caption,
   returnLabel,
+  layout,
 }: {
   nodes: FlowNode[];
   caption?: string;
   returnLabel?: string;
+  layout?: "rows";
 }) {
   return (
     <figure className="if-stage not-prose">
-      <ol className="if-flow">
+      <ol className={`if-flow${layout === "rows" ? " if-flow--rows" : ""}`}>
         {nodes.map((node) => (
           <li
             key={node.label}
@@ -1380,25 +1382,25 @@ export function MorningRun({ caption }: { caption?: string }) {
     {
       id: "PRB-187",
       title: "Team invite link returns 500",
-      result: "Draft PR opened, 1 test added",
+      result: "Draft pull request opened; 1 test added",
       tone: "ok",
     },
     {
       id: "PRB-190",
       title: "Search fails on spaces",
-      result: "Draft PR opened, 2 tests added",
+      result: "Draft pull request opened; 2 tests added",
       tone: "ok",
     },
     {
       id: "PRB-198",
       title: "Checkout rejects postcodes",
-      result: "Skipped: the address provider is down",
+      result: "Skipped; evidence points to an address-provider outage",
       tone: "skip",
     },
     {
       id: "PRB-176",
       title: "Sign-in session expires",
-      result: "Skipped: its pull request is already open",
+      result: "Skipped; a pull request is already open",
       tone: "skip",
     },
   ];
@@ -1407,18 +1409,18 @@ export function MorningRun({ caption }: { caption?: string }) {
       <div
         className="if-win if-term"
         role="img"
-        aria-label="A scheduled agent run at 7:00. It read four problems from Interfere, opened draft pull requests with tests for two, skipped one whose cause is a vendor outage, and skipped one that already has an open pull request."
+        aria-label="An example scheduled agent run at 7:00. It reviewed four problems from Interfere, opened draft pull requests with tests for two, skipped one whose evidence points to a vendor outage, and skipped one that already has an open pull request."
       >
         <div className="if-term__dots">
           <span />
           <span />
           <span />
         </div>
-        <div className="if-term__ask">Scheduled run · weekdays at 7:00 · Fix Interfere problem</div>
+        <div className="if-term__ask">Example scheduled run: weekdays at 7:00</div>
         <div className="if-term__tool">
-          <b>interfere - search</b> (MCP) open High priority problems with a suggested fix
+          Find open High priority problems in production with a suggested fix.
         </div>
-        <div className="if-term__result">4 problems</div>
+        <div className="if-term__result">4 problems reviewed</div>
         <div className="if-term__answer">
           {rows.map((row) => (
             <div key={row.id} className="if-term__item">
@@ -1429,7 +1431,7 @@ export function MorningRun({ caption }: { caption?: string }) {
               </span>
             </div>
           ))}
-          <p>2 draft pull requests are waiting for review. Nothing was merged.</p>
+          <p>2 draft pull requests are ready for your review. Nothing was merged.</p>
         </div>
       </div>
       {caption ? <figcaption className="if-caption">{caption}</figcaption> : null}

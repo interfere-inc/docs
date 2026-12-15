@@ -1,0 +1,122 @@
+---
+title: "Interfere and your agents"
+sidebarTitle: "Interfere + agents"
+description: "Connect automated agents to act on Interfere's findings and prepare fixes through your team's standard workflows."
+---
+
+import { Flow, FixReady, MorningRun } from "/components/Quickstart.tsx";
+
+Connect automated agents to Interfere through MCP so they can use its investigation findings, supporting evidence, and suggested fixes to take action. Set up routines to prepare draft pull requests, review deployments, or summarize the status of recent fixes. Your team reviews, merges, and deploys changes through its standard workflows, while Interfere automatically monitors recovery in production. Start with a single problem using **Copy prompt**, then configure the routines below. For interactive prompts to use in your editor, see [Advanced MCP usage](/quickstart/advanced-mcp).
+
+A useful fix starts with understanding the problem. Interfere gives your agent investigation findings, supporting evidence, and any suggested fix, so it can assess the root cause and use the proposed change as a starting point.
+
+<Flow
+  layout="rows"
+  nodes={[
+    { label: "Interfere detects", detail: "production problems", status: "investigating" },
+    {
+      label: "Interfere investigates and provides",
+      detail: "root cause, supporting evidence, and any suggested fix",
+      status: "ready-to-fix",
+      tone: "brand",
+    },
+    {
+      label: "Your agent prepares",
+      detail: "Code changes, runs tests, and opens a draft pull request.",
+    },
+    {
+      label: "Your team reviews and deploys",
+      detail: "standard review, merge, and deployment workflows",
+    },
+    {
+      label: "Interfere monitors recovery",
+      detail: "automatically resolves or reinvestigates",
+      status: "in-recovery",
+    },
+  ]}
+  caption="Use Interfere's investigation context to develop a fix with your coding agent, then let Interfere monitor the outcome in production."
+/>
+
+## Hand off one problem
+
+Select **Copy prompt** and paste it into your coding agent. The prompt gives your agent the investigation context and instructions it needs to resolve the problem using Interfere's MCP.
+
+<FixReady caption="Use Copy prompt on a problem in Ready to fix to pass the suggested fix and investigation context to your coding agent." />
+
+| Card                                | Shown when                                                        | Your agent's next step                               |
+| ----------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------- |
+| **Fix ready**                       | Interfere has proposed a fix                                      | Review the fix, make the code changes, and run tests |
+| **Continue with your coding agent** | Root cause identified; Interfere cannot confidently propose a fix | Use the investigation context to develop a fix       |
+| **Continue the investigation**      | Root cause not yet confirmed                                      | Gather evidence and investigate before changing code |
+
+## Three routines to automate
+
+Use the routines below to have your agent act on Interfere's findings automatically. Run a routine manually to check the results, then configure its schedule or trigger in your agent platform.
+
+<MorningRun caption="An example morning run: two draft pull requests for review and two problems skipped, with a reason for each." />
+
+### 1. Prepare fixes for review
+
+Have your coding agent review problems with suggested fixes and prepare draft pull requests. Save the following instructions as a skill or reusable prompt named **Fix Interfere problem**:
+
+```text wrap
+1. Use the Interfere MCP to read the problem: its root cause, suggested fix, supporting evidence, and affected sessions.
+2. If an open pull request already mentions the problem's Interfere URL, report it and stop work on this problem.
+3. If the cause is outside this repository, such as an infrastructure issue or vendor outage, summarize the required action and stop work on this problem.
+4. Make the smallest appropriate fix and add a regression test that fails before the change and passes afterward.
+5. Run the relevant tests. If any fail, report the failure and stop. Otherwise, open a draft pull request with the problem's Interfere URL, a summary of the change, and the test results. Do not merge the pull request.
+```
+
+Then schedule it, replacing `[time zone]` with yours:
+
+```text wrap
+Every weekday at 7:00 AM [time zone], use the Interfere MCP to find open High priority problems in production with a suggested fix. Run the "Fix Interfere problem" routine for each one that does not already have an open pull request. Summarize the draft pull requests opened, problems skipped, and any follow-up needed.
+```
+
+These checks reduce duplicate work, keep proposed code changes tied to the evidence, and link each draft pull request to the Interfere problem for review and recovery tracking.
+
+### 2. Review each deployment
+
+Have your agent check for problems that appeared or returned after a deployment, identify release changes that could explain them, and confirm whether expected fixes were included. Run this after each deployment or as a daily routine, using the [Review a deployment](/quickstart/advanced-mcp#review-a-deployment) prompt in Advanced MCP usage. In Claude Code, you can trigger it on each GitHub release.
+
+### 3. Get a summary of recent fixes
+
+Have your agent summarize which fixes have reached production, which problems have recovered, and which still need attention. Interfere monitors recovery automatically; this routine brings the latest status together in one update.
+
+```text wrap
+Find pull requests merged in the last 7 days that reference an Interfere problem. Use the Interfere MCP and available release information to summarize which fixes reached production, which problems recovered, and which still need attention. Flag anything you cannot verify, and link to each problem and pull request.
+```
+
+## Set it up in your agent
+
+Connect the Interfere MCP using the read-only endpoint: `https://mcp.interfere.com/mcp/readonly`. These prompts read evidence from Interfere; preparing draft pull requests also requires repository access and permission to create pull requests. Release and fix reviews need access to the relevant pull request and deployment information.
+
+| Agent            | Connect Interfere                                                                          | Schedule a routine                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| **Claude Code**  | Add the MCP address as a custom connector in Claude                                        | `/schedule` creates a cloud scheduled task, which runs with your laptop closed        |
+| **Codex**        | Run `codex mcp add interfere --url` with the MCP address, then `codex mcp login interfere` | A scheduled task in the app. Project tasks run on your computer, so keep the app open |
+| **Cursor**       | Add the MCP address to the MCP servers your cloud agents use                               | An Automation with a scheduled trigger. Choose the repository it should change        |
+| **Grok Bot**     | Ask it to add a custom MCP server called `interfere`                                       | A routine with a schedule                                                             |
+| **Other agents** | Add the MCP address as a remote MCP server                                                 | Its own scheduler, or a scheduled CI job that runs the agent from the command line    |
+
+Run each routine manually before scheduling it. Check that the agent uses the correct workspace and repository, produces a useful summary, and leaves pull requests in draft for your team to review.
+
+## Let production check the work
+
+Once the fix is deployed, Interfere automatically monitors recovery. It marks the problem **Resolved** when recovery is confirmed, or reinvestigates if the problem persists. This works whoever wrote the fix.
+
+To link the deployment to the problem, include its Interfere URL in the pull request and ensure [GitHub](/integrations/github) and [release information](/sdk/releases) are connected.
+
+<Check>
+  You're set up when your routine opens draft pull requests linked to Interfere problems, and
+  Interfere tracks recovery once those fixes reach production.
+</Check>
+
+<Card
+  title="Back to Problem lifecycle"
+  icon="arrow-left"
+  horizontal
+  href="/quickstart/problem-lifecycle"
+>
+  See how Interfere tracks a problem from detection through investigation and recovery.
+</Card>

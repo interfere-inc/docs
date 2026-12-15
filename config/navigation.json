@@ -16,7 +16,8 @@
                 "quickstart/problem-lifecycle",
                 "quickstart/tips-and-tricks",
                 "quickstart/advanced-mcp",
-                "quickstart/intelligence-loop"
+                "quickstart/intelligence-loop",
+                "quickstart/agents"
               ],
               "expanded": false
             }

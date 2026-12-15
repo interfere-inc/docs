@@ -1038,6 +1038,52 @@ img[src*="/icons/ui/"] {
   }
 }
 
+/* Flow in rows: label on the left, description on the right, at every width. */
+.if-flow--rows {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto !important;
+}
+.if-flow--rows .if-flow__node:not(:has(.if-flow__icon)) {
+  padding-left: 46px;
+}
+.if-flow--rows .if-flow__text {
+  flex: 1;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.if-flow--rows .if-flow__label {
+  flex: 0 0 30ch;
+}
+.if-flow--rows .if-flow__detail {
+  flex: 1;
+}
+.if-flow--rows .if-flow__node:not(:last-child)::after {
+  top: auto;
+  right: auto;
+  bottom: -15px;
+  left: 22px;
+  width: 1px;
+  height: 14px;
+}
+.if-flow--rows .if-flow__node:not(:last-child)::before {
+  content: none;
+}
+@container (max-width: 400px) {
+  .if-flow--rows .if-flow__text {
+    flex-direction: column;
+    gap: 0;
+  }
+  .if-flow--rows .if-flow__label {
+    flex-basis: auto;
+  }
+}
+
 /* Lifecycle board */
 .if-icon--priority-high {
   --if-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M8.14286 13.2857H10.7143V15.8571H8.14286V13.2857Z'/%3E%3Cpath d='M3 18.4286H5.57143V21H3V18.4286Z'/%3E%3Cpath d='M8.14286 18.4286H10.7143V21H8.14286V18.4286Z'/%3E%3Cpath d='M13.2856 8.14285H15.8571V10.7143H13.2856V8.14285Z'/%3E%3Cpath d='M13.2856 13.2857H15.8571V15.8571H13.2856V13.2857Z'/%3E%3Cpath d='M13.2856 18.4286H15.8571V21H13.2856V18.4286Z'/%3E%3Cpath d='M18.4285 3H20.9999V5.57143H18.4285V3Z'/%3E%3Cpath d='M18.4285 8.14285H20.9999V10.7143H18.4285V8.14285Z'/%3E%3Cpath d='M18.4285 13.2857H20.9999V15.8571H18.4285V13.2857Z'/%3E%3Cpath d='M18.4285 18.4286H20.9999V21H18.4285V18.4286Z'/%3E%3Cg opacity='.16'%3E%3C/g%3E%3C/svg%3E");
