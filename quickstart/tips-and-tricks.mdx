@@ -3,7 +3,7 @@ title: "Tips and tricks"
 description: "Use priority ratings, filters, shortcuts, and saved views to quickly find and act on the problems that matter most to your team."
 ---
 
-import { CommandMenu, InboxMenus, Keys, ListView, ShortcutGrid } from "/components/Quickstart.tsx";
+import { InboxMenus, Keys, ListView, ShortcutGrid } from "/components/Quickstart.tsx";
 
 Use <Keys keys="⌘ K" /> to search Interfere, navigate the product, and run actions. Filter the Inbox to the problems most important to your team, and share a replay at the exact moment an issue occurred. These tools help you review problems and take action more quickly.
 
@@ -36,7 +36,24 @@ Switch to **List** to compare problems in a compact view, with one problem per r
 
 ## Search Interfere and run actions with ⌘ K
 
-<CommandMenu caption="When viewing a problem, the command menu puts actions for that problem first." />
+<Frame caption="When viewing a problem, the command menu puts actions for that problem first.">
+  <img
+    src="/images/quickstart/command-menu-1-light.webp"
+    alt="The Interfere command menu opened on a problem, listing actions for that problem."
+    className="block dark:hidden"
+    width="720"
+    height="545"
+    noZoom
+  />
+  <img
+    src="/images/quickstart/command-menu-1-dark.webp"
+    alt="The Interfere command menu opened on a problem, listing actions for that problem."
+    className="hidden dark:block"
+    width="720"
+    height="545"
+    noZoom
+  />
+</Frame>
 
 Press <Keys keys="⌘ K" /> to open Interfere's search and command menu. Search, navigate the product, or run an action. To find a problem, enter its ID, such as `PRB-187` or `187`, or a few words from its title.
 

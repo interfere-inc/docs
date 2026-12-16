@@ -4,7 +4,7 @@ sidebarTitle: "Interfere + agents"
 description: "Connect automated agents to act on Interfere's findings and prepare fixes through your team's standard workflows."
 ---
 
-import { Flow, FixReady, MorningRun } from "/components/Quickstart.tsx";
+import { Flow, MorningRun } from "/components/Quickstart.tsx";
 
 Connect automated agents to Interfere through MCP so they can use its investigation findings, supporting evidence, and suggested fixes to take action. Set up routines to prepare draft pull requests, review deployments, or summarize the status of recent fixes. Your team reviews, merges, and deploys changes through its standard workflows, while Interfere automatically monitors recovery in production. Start with a single problem using **Copy prompt**, then configure the routines below. For interactive prompts to use in your editor, see [Advanced MCP usage](/quickstart/advanced-mcp).
 
@@ -41,7 +41,24 @@ A useful fix starts with understanding the problem. Interfere gives your agent i
 
 Select **Copy prompt** and paste it into your coding agent. The prompt gives your agent the investigation context and instructions it needs to resolve the problem using Interfere's MCP.
 
-<FixReady caption="Use Copy prompt on a problem in Ready to fix to pass the suggested fix and investigation context to your coding agent." />
+<Frame caption="Use Copy prompt on a problem in Ready to fix to pass the suggested fix and investigation context to your coding agent.">
+  <img
+    src="/images/quickstart/problem-activity-1-light.webp"
+    alt="A problem's Activity tab with its suggested fix and Copy prompt."
+    className="block dark:hidden"
+    width="676"
+    height="487"
+    noZoom
+  />
+  <img
+    src="/images/quickstart/problem-activity-1-dark.webp"
+    alt="A problem's Activity tab with its suggested fix and Copy prompt."
+    className="hidden dark:block"
+    width="676"
+    height="487"
+    noZoom
+  />
+</Frame>
 
 | Card                                | Shown when                                                        | Your agent's next step                               |
 | ----------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------- |
