@@ -3,18 +3,28 @@ title: "Problem lifecycle"
 description: "Understand each problem status, how Interfere tracks progress, and when your team needs to act."
 ---
 
-import {
-  Keys,
-  LifecycleBoard,
-  ProblemAnatomy,
-  ReplayView,
-  Status,
-  TraceView,
-} from "/components/Quickstart.tsx";
+import { Keys, ReplayView, Status, TraceView } from "/components/Quickstart.tsx";
 
 Your Inbox shows the production problems Interfere detects. Interfere investigates each problem and updates its status as the investigation progresses and recovery is observed. Use each problem's status to see which problems are ready to fix, which need additional context or data sources from your team, and which Interfere is monitoring for recurrence after a fix is deployed.
 
-<LifecycleBoard caption="Problem cards show priority, affected users, and affected customer tiers, helping you assess importance before opening an investigation." />
+<Frame caption="Problem cards show priority, affected users, and affected customer tiers, helping you assess importance before opening an investigation.">
+  <img
+    src="/images/quickstart/inbox-board-1-light.webp"
+    alt="The Interfere Inbox with problems grouped by status."
+    className="block dark:hidden"
+    width="784"
+    height="487"
+    noZoom
+  />
+  <img
+    src="/images/quickstart/inbox-board-1-dark.webp"
+    alt="The Interfere Inbox with problems grouped by status."
+    className="hidden dark:block"
+    width="784"
+    height="487"
+    noZoom
+  />
+</Frame>
 
 These buttons open your own workspace in a new tab:
 
@@ -104,7 +114,24 @@ Open a problem to review the issue and who is affected. The side panel shows **P
 
 <Tabs>
   <Tab title="Activity">
-    <ProblemAnatomy caption="Activity shows the investigation's progress, evidence, and any suggested fix." />
+    <Frame caption="Activity shows the investigation's progress, evidence, and any suggested fix.">
+      <img
+        src="/images/quickstart/problem-activity-1-light.webp"
+        alt="A problem's Activity tab with its root cause, suggested fix, and Copy prompt."
+        className="block dark:hidden"
+        width="676"
+        height="487"
+        noZoom
+      />
+      <img
+        src="/images/quickstart/problem-activity-1-dark.webp"
+        alt="A problem's Activity tab with its root cause, suggested fix, and Copy prompt."
+        className="hidden dark:block"
+        width="676"
+        height="487"
+        noZoom
+      />
+    </Frame>
   </Tab>
   <Tab title="Sessions">
     <ReplayView caption="Sessions lists the users the problem affected. Open one to replay what they did." />

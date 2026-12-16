@@ -3,7 +3,7 @@ title: "Intelligence loop"
 description: "Understand the evidence behind Interfere's investigations and how your team can help improve them."
 ---
 
-import { ReportMissed, SignalLoop } from "/components/Quickstart.tsx";
+import { SignalLoop } from "/components/Quickstart.tsx";
 
 Interfere gets better at solving your production problems as it builds a deeper understanding of your application. Context from your environment, what Interfere learns from solving problems, and your team's feedback all contribute to that understanding. These are some of the inputs to Interfere's intelligence loop, where each investigation helps inform the next. This guide shows how your team can add context to that loop.
 
@@ -47,7 +47,24 @@ If a problem hasn't appeared in your Inbox, check whether the affected service i
 
 ### Report a problem from the Inbox
 
-<ReportMissed caption="The bug icon at the top of the Inbox opens the report." />
+<Frame caption="The bug icon at the top of the Inbox opens the report.">
+  <img
+    src="/images/quickstart/report-missed-1-light.webp"
+    alt="The Report a missed problem form with a title and a description."
+    className="block dark:hidden"
+    width="400"
+    height="480"
+    noZoom
+  />
+  <img
+    src="/images/quickstart/report-missed-1-dark.webp"
+    alt="The Report a missed problem form with a title and a description."
+    className="hidden dark:block"
+    width="400"
+    height="480"
+    noZoom
+  />
+</Frame>
 
 <Steps>
   <Step title="Open the report">
